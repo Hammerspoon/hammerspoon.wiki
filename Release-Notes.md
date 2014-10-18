@@ -1,9 +1,11 @@
 * *0.9.4*:
   * *Core*:
-    * *Fix*: #45: Extension import paths were not being configured correctly if no ~/.hammerspoon/init.lua was found
+    * *Fixed*: #45: Extension import paths now always added correctly
   * *Extensions*:
-    * *Change*: Remove unnecessary alert from mjomatic
-* 0.9.3: Stuff
-* 0.9.2: Stuff
-* 0.9.1: Stuff
-* 0.9.0: Initial testing release
+    * *Added*: Applescript
+    * *Added*: iTunes
+    * *Changed*: Remove unnecessary alert from mjomatic
+* 0.9.3:
+* 0.9.2:
+* 0.9.1:
+* 0.9.0:
