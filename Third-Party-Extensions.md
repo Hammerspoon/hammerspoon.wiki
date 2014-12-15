@@ -1,0 +1,1 @@
+Please add links (in alphabetical order) to extensions that, for whatever reason, are not shipped with Hammerspoon.
