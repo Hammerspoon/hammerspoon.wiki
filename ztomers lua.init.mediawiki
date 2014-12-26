@@ -1,3 +1,4 @@
+<syntaxhighlight lang="lua">
 -- refers to grid.lua in this directory, taken from the Hydra wiki:  
 -- https://github.com/sdegutis/hydra/wiki/Useful-Hydra-libraries
 
@@ -97,4 +98,4 @@ hs.hotkey.bind(mash, 'Y', hs.grid.resizeWindowThinner)
 hs.hotkey.bind(mash, 'U', hs.grid.resizeWindowShorter)
 hs.hotkey.bind(mash, 'I', hs.grid.resizeWindowTaller)
 hs.hotkey.bind(mash, 'O', hs.grid.resizeWindowWider)
-
+</syntaxhighlight>
