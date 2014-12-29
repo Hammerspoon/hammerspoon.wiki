@@ -9,3 +9,5 @@ Provides access to the Private API window server debug functions, including the 
 `hs._asm.undocumented.coredock`  https://github.com/asmagill/hammerspoon_asm.undocumented  
 Provides control of Dock placement, tile size, animation effect, etc. from within Hammerspoon.
 
+`hs._asm.undocumented.spaces`  https://github.com/asmagill/hammerspoon_asm.undocumented  
+Access OS X Spaces functionality.
