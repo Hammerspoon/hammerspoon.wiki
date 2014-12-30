@@ -99,4 +99,5 @@ hs.hotkey.bind(mash, 'U', hs.grid.resizeWindowShorter)
 hs.hotkey.bind(mash, 'I', hs.grid.resizeWindowTaller)
 hs.hotkey.bind(mash, 'O', hs.grid.resizeWindowWider)
 
-
+-- Window Hints
+hs.hotkey.bind(mash, '.', hs.hints.windowHints)
