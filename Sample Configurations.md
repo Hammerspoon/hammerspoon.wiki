@@ -1,0 +1,5 @@
+Please feel free to add a link here to your Hammerspoon configuration (i.e. init.lua) if you want to share it with the world.
+
+* [[ztomer's init.lua]]
+* [[cmsj's init.lua]]
+* [asmagill's configuration](https://github.com/asmagill/hammerspoon-config) -- undocumented and may invoke in-progress or not currently working code, but if you can use anything in it, enjoy!
