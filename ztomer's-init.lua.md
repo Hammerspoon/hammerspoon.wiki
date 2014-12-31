@@ -1,6 +1,5 @@
 ```lua
--- refers to grid.lua in this directory, taken from the Hydra wiki:  
--- https://github.com/sdegutis/hydra/wiki/Useful-Hydra-libraries
+-- Heavily based on Steven Degutis Hydra configuration
 
 -- init grid
 hs.grid.MARGINX = 0
