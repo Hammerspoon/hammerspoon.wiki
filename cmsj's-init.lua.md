@@ -179,18 +179,18 @@ end
 function ssidChangedCallback()
     newSSID = hs.wifi.currentNetwork()
 
---    print("ssidChangedCallback: old="..(oldSSID or "nil").." new="..(newSSID or "nil"))
-    if newSSID ~= oldSSID then
-        if newSSID == homeSSID and oldSSID ~= homeSSID then
+--    print("ssidChangedCallback: old="..(lastSSID or "nil").." new="..(newSSID or "nil"))
+    if newSSID ~= lastSSID then
+        if newSSID == homeSSID and lastSSID ~= homeSSID then
             -- We have gone from something that isn't my home WiFi, to something that is
             home_arrived()
-        elseif newSSID ~= homeSSID and oldSSID == homeSSID then
+        elseif newSSID ~= homeSSID and lastSSID == homeSSID then
             -- We have gone from something that is my home WiFi, to something that isn't
             home_departed()
         end
     end
 
-    oldSSID = newSSID
+    lastSSID = newSSID
 end
 
 -- Callback function for changes in screen layout
