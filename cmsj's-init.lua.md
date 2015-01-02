@@ -3,7 +3,10 @@
 hs.ipc.cliInstall()
 
 -- Things we need to clean up at reload
+local configFileWatcher = nil
 local appWatcher = nil
+local wifiWatcher = nil
+local screenWatcher = nil
 
 -- Define some keyboard modifier variables
 -- (Node: Capslock bound to cmd+alt+ctrl+shift via Seil and Karabiner)
@@ -14,9 +17,20 @@ local hyper = {"cmd", "alt", "ctrl", "shift"}
 local display_laptop = "Color LCD"
 local display_monitor = "Thunderbolt Display"
 
+-- Define audio device names for headphone/speaker switching
+local headphoneDevice = "USB PnP Sound Device"
+local speakerDevice = "Audioengine 2+"
+
 -- Define default brightness for MiLight extension
 local brightness = 13
 local officeLED = hs.milight.new("10.0.88.255")
+
+-- Defines for WiFi watcher
+local homeSSID = "chrul" -- My home WiFi SSID
+local lastSSID = hs.wifi.currentNetwork()
+
+-- Defines for screen watcher
+local lastNumberOfScreens = #hs.screen.allScreens()
 
 -- Define window layouts
 --   Format reminder:
@@ -54,6 +68,8 @@ local dual_display = {
 }
 
 -- Helper functions
+
+-- Toggle console visibility
 function toggle_console()
     local console = hs.appfinder.windowFromWindowTitle("Hammerspoon Console")
     if console and (console ~= hs.window.focusedWindow()) then
@@ -65,8 +81,8 @@ function toggle_console()
     end
 end
 
+-- Move a window from one screen to another, retaining relative proportions
 function relocate_window(win, dst)
-    -- Moves a window between screens, retaining relative proportions
     local f = win:frame()
     local old_screen = win:screen():frame()
     local new_screen = dst:frame()
@@ -83,6 +99,7 @@ function relocate_window(win, dst)
     win:setFrame(f)
 end
 
+-- Move the current window one screen left
 function move_window_one_screen_west()
     local win = hs.window.focusedWindow()
     local dst = win:screen():toWest()
@@ -91,6 +108,7 @@ function move_window_one_screen_west()
     end
 end
 
+-- Move the current window one screen right
 function move_window_one_screen_east()
     local win = hs.window.focusedWindow()
     local dst = win:screen():toEast()
@@ -99,6 +117,7 @@ function move_window_one_screen_east()
     end
 end
 
+-- Toggle whether or not the system will allow the displays to sleep
 function toggle_display_sleep()
     local is_sleep = hs.caffeinate.toggle("displayIdle")
 
@@ -111,10 +130,11 @@ function toggle_display_sleep()
     hs.notify.show("Hammerspoon", "", msg, "")
 end
 
+-- Toggle between speaker and headphone sound devices (useful if you have multiple USB soundcards that are always connected)
 function toggle_audio_output()
     local current = hs.audiodevice.defaultOutputDevice()
-    local speakers = hs.audiodevice.findOutputByName("Audioengine 2+")
-    local headphones = hs.audiodevice.findOutputByName("USB PnP Sound Device")
+    local speakers = hs.audiodevice.findOutputByName(speakerDevice)
+    local headphones = hs.audiodevice.findOutputByName(headphoneDevice)
 
     if not speakers or not headphones then
         hs.notify.show("Hammerspoon", "", "ERROR: Some audio devices missing", "")
@@ -129,6 +149,7 @@ function toggle_audio_output()
     hs.notify.show("Hammerspoon", "Default output device:", hs.audiodevice.defaultOutputDevice():name(), "")
 end
 
+-- Toggle an application between being the frontmost app, and being hidden
 function toggle_application(_app)
     local app = hs.appfinder.appFromName(_app)
     if not app then
@@ -144,6 +165,7 @@ function toggle_application(_app)
     end
 end
 
+-- Callback function for application events
 function applicationWatcher(appName, eventType, appObject)
     if (eventType == hs.application.watcher.activated) then
         if (appName == "Finder") then
@@ -152,8 +174,96 @@ function applicationWatcher(appName, eventType, appObject)
         end
     end
 end
-appWatcher = hs.application.watcher.new(applicationWatcher)
-appWatcher:start()
+
+-- Callback function for WiFi SSID change events
+function ssidChangedCallback()
+    newSSID = hs.wifi.currentNetwork()
+
+--    print("ssidChangedCallback: old="..(oldSSID or "nil").." new="..(newSSID or "nil"))
+    if newSSID ~= oldSSID then
+        if newSSID == homeSSID and oldSSID ~= homeSSID then
+            -- We have gone from something that isn't my home WiFi, to something that is
+            home_arrived()
+        elseif newSSID ~= homeSSID and oldSSID == homeSSID then
+            -- We have gone from something that is my home WiFi, to something that isn't
+            home_departed()
+        end
+    end
+
+    oldSSID = newSSID
+end
+
+-- Callback function for changes in screen layout
+function screensChangedCallback()
+    newNumberOfScreens = #hs.screen.allScreens()
+    print("screensChangedCallback: new="..newNumberOfScreens.." old="..lastNumberOfScreens)
+
+    if lastNumberOfScreens ~= newNumberOfScreens then
+        if newNumberOfScreens == 1 then
+            hs.layout.apply(internal_display)
+        elseif newNumberOfScreens == 2 then
+            hs.layout.apply(dual_display)
+        end
+    end
+
+    lastNumberOfScreens = newNumberOfScreens
+end
+
+-- Perform tasks to configure the system for my home WiFi network
+function home_arrived()
+    hs.audiodevice.defaultOutputDevice():setVolume(25)
+    os.execute("sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setblockall off")
+    hs.applescript.applescript([[
+        tell application "Finder"
+            try
+                mount volume "smb://cmsj@servukipa._smb._tcp.local/Data"
+            end try
+        end tell
+    ]])
+    hs.applescript.applescript([[
+        tell application "GeekTool Helper"
+            refresh all
+        end tell
+    ]])
+
+    hs.notify.show("Hammerspoon", "", "Unmuted volume, mounted volumes, disabled firewall", "")
+end
+
+-- Perform tasks to configure the system for any WiFi network other than my home
+function home_departed()
+    hs.audiodevice.defaultOutputDevice():setVolume(0)
+    os.execute("sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setblockall on")
+    hs.applescript.applescript([[
+        tell application "Finder"
+            eject "Data"
+        end tell
+    ]])
+    hs.applescript.applescript([[
+        tell application "GeekTool Helper"
+            refresh all
+        end tell
+    ]])
+
+
+    hs.notify.show("Hammerspoon", "", "Muted volume, unmounted volumes, enabled firewall", "")
+end
+
+-- Reload config automatically
+function reloadConfig()
+    configFileWatcher:stop()
+    configFileWatcher = nil
+
+    appWatcher:stop()
+    appWatcher = nil
+
+    screenWatcher:stop()
+    screenWatcher = nil
+
+    wifiWatcher:stop()
+    wifiWatcher = nil
+
+    hs.reload()
+end
 
 -- Hotkeys to move windows between screens
 hs.hotkey.bind(hyper, 'Left', move_window_one_screen_west)
@@ -175,7 +285,7 @@ hs.hotkey.bind(hyper, '2', function() hs.layout.apply(dual_display) end)
 hs.hotkey.bind(hyper, '`', function() hs.application.launchOrFocus("iTerm") end)
 hs.hotkey.bind(hyper, 'q', function() toggle_application("Safari") end)
 hs.hotkey.bind(hyper, 'z', function() toggle_application("Reeder") end)
-hs.hotkey.bind(hyper, 'x', function() toggle_application("IRC") end)
+hs.hotkey.bind(hyper, 'w', function() toggle_application("IRC") end)
 
 -- Lighting hotkeys
 hs.hotkey.bind({}, 'f5', function()
@@ -197,12 +307,16 @@ hs.hotkey.bind(hyper, 'n', function() os.execute("open ~") end)
 hs.hotkey.bind(hyper, 'c', toggle_display_sleep)
 hs.hotkey.bind(hyper, 'Escape', toggle_audio_output)
 
--- Reload config automatically, and notify that we did
-function reloadConfig()
-    appWatcher:stop()
-    appWatcher = nil
-    hs.reload()
-end
-hs.pathwatcher.new(os.getenv("HOME") .. "/.hammerspoon/", reloadConfig):start()
+-- Create and start our callbacks
+configFileWatcher = hs.pathwatcher.new(os.getenv("HOME") .. "/.hammerspoon/", reloadConfig)
+configFileWatcher:start()
+appWatcher = hs.application.watcher.new(applicationWatcher)
+appWatcher:start()
+screenWatcher = hs.screen.watcher.new(screensChangedCallback)
+screenWatcher:start()
+wifiWatcher = hs.wifi.watcher.new(ssidChangedCallback)
+wifiWatcher:start()
+
+-- Finally, show a notification that we finished loading the config successfully
 hs.notify.show("Hammerspoon", "", "Config loaded", "")
 ```
