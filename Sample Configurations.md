@@ -3,3 +3,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [[ztomer's init.lua]]
 * [[cmsj's init.lua]]
 * [asmagill's configuration](https://github.com/asmagill/hammerspoon-config) -- undocumented and may invoke in-progress or not currently working code, but if you can use anything in it, enjoy!
+* [marksantcroos's configuration](https://github.com/marksantcroos/hammerspoon-config) -- near real-time view of my $HOME/.hammerspoon!
