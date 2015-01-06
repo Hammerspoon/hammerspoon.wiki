@@ -1,5 +1,5 @@
 # Main Pages
 * [[Sample-Configurations]]
 * [[Third-Party-Extensions]]
-* [[Third-Party-Integrations]]
+* Third party [[Integrations]]
 * [[Tutorials]]
