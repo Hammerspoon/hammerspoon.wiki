@@ -8,3 +8,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [mgee's configuration](https://github.com/mgee/dotfiles/tree/master/hammerspoon) -- Uses profiles which are bound to screen configurations as well as a custom grid and hotkey modal module.
 * [af's configuration](https://github.com/af/dotfiles/tree/master/hammerspoon)
 * [BrianGilbert's configuration](https://github.com/BrianGilbert/.hammerspoon/blob/master/init.lua) -- well documented, mainly window management things.
+* [andrewhampton's configuration](https://github.com/andrewhampton/dotfiles/tree/master/hammerspoon/.hammerspoon)
