@@ -10,8 +10,8 @@ local screenWatcher = nil
 
 -- Define some keyboard modifier variables
 -- (Node: Capslock bound to cmd+alt+ctrl+shift via Seil and Karabiner)
-local alt = {"alt"}
-local hyper = {"cmd", "alt", "ctrl", "shift"}
+local alt = {"⌥"}
+local hyper = {"⌘", "⌥", "⌃", "⇧"}
 
 -- Define monitor names for layout purposes
 local display_laptop = "Color LCD"
@@ -69,65 +69,24 @@ local dual_display = {
 
 -- Helper functions
 
--- Toggle console visibility
-function toggle_console()
-    local console = hs.appfinder.windowFromWindowTitle("Hammerspoon Console")
-    if console and (console ~= hs.window.focusedWindow()) then
-        console:focus()
-    elseif console then
-        console:close()
+-- NOTE: If you reload your config on a hotkey or a pathwatcher, you should call caffeine:delete() there
+local caffeine = hs.menubar.new()
+function setCaffeineDisplay(state)
+    local result
+    if state then
+        result = caffeine:setIcon("caffeine-on.pdf")
     else
-        hs.openConsole()
+        result = caffeine:setIcon("caffeine-off.pdf")
     end
 end
 
--- Move a window from one screen to another, retaining relative proportions
-function relocate_window(win, dst)
-    local f = win:frame()
-    local old_screen = win:screen():frame()
-    local new_screen = dst:frame()
-    local h_perc = f.h / old_screen.h
-    local w_perc = f.w / old_screen.w
-    local x_perc = math.abs(old_screen.x - f.x) / old_screen.w
-    local y_perc = (f.y - old_screen.y) / old_screen.h
-
-    f.x = new_screen.x + (new_screen.w * x_perc)
-    f.y = new_screen.y + (new_screen.h * y_perc)
-    f.w = new_screen.w * w_perc
-    f.h = new_screen.h * h_perc
-
-    win:setFrame(f)
+function caffeineClicked()
+    setCaffeineDisplay(hs.caffeinate.toggle("displayIdle"))
 end
 
--- Move the current window one screen left
-function move_window_one_screen_west()
-    local win = hs.window.focusedWindow()
-    local dst = win:screen():toWest()
-    if dst ~= nil then
-        relocate_window(win, dst)
-    end
-end
-
--- Move the current window one screen right
-function move_window_one_screen_east()
-    local win = hs.window.focusedWindow()
-    local dst = win:screen():toEast()
-    if dst ~= nil then
-        relocate_window(win, dst)
-    end
-end
-
--- Toggle whether or not the system will allow the displays to sleep
-function toggle_display_sleep()
-    local is_sleep = hs.caffeinate.toggle("displayIdle")
-
-    local msg = "Display is now "
-    if not is_sleep then
-        msg = msg .. "de-"
-    end
-    msg = msg .. "caffeinated."
-
-    hs.notify.show("Hammerspoon", "", msg, "")
+if caffeine then
+    caffeine:setClickCallback(caffeineClicked)
+    setCaffeineDisplay(hs.caffeinate.get("displayIdle"))
 end
 
 -- Toggle between speaker and headphone sound devices (useful if you have multiple USB soundcards that are always connected)
@@ -153,6 +112,7 @@ end
 function toggle_application(_app)
     local app = hs.appfinder.appFromName(_app)
     if not app then
+        -- FIXME: This should really launch _app
         return
     end
     local mainwin = app:mainWindow()
@@ -179,15 +139,12 @@ end
 function ssidChangedCallback()
     newSSID = hs.wifi.currentNetwork()
 
---    print("ssidChangedCallback: old="..(lastSSID or "nil").." new="..(newSSID or "nil"))
-    if newSSID ~= lastSSID then
-        if newSSID == homeSSID and lastSSID ~= homeSSID then
-            -- We have gone from something that isn't my home WiFi, to something that is
-            home_arrived()
-        elseif newSSID ~= homeSSID and lastSSID == homeSSID then
-            -- We have gone from something that is my home WiFi, to something that isn't
-            home_departed()
-        end
+    if newSSID == homeSSID and lastSSID ~= homeSSID then
+        -- We have gone from something that isn't my home WiFi, to something that is
+        home_arrived()
+    elseif newSSID ~= homeSSID and lastSSID == homeSSID then
+        -- We have gone from something that is my home WiFi, to something that isn't
+        home_departed()
     end
 
     lastSSID = newSSID
@@ -196,7 +153,6 @@ end
 -- Callback function for changes in screen layout
 function screensChangedCallback()
     newNumberOfScreens = #hs.screen.allScreens()
-    print("screensChangedCallback: new="..newNumberOfScreens.." old="..lastNumberOfScreens)
 
     if lastNumberOfScreens ~= newNumberOfScreens then
         if newNumberOfScreens == 1 then
@@ -244,7 +200,6 @@ function home_departed()
         end tell
     ]])
 
-
     hs.notify.show("Hammerspoon", "", "Muted volume, unmounted volumes, enabled firewall", "")
 end
 
@@ -262,12 +217,14 @@ function reloadConfig()
     wifiWatcher:stop()
     wifiWatcher = nil
 
+    caffeine:delete()
+
     hs.reload()
 end
 
 -- Hotkeys to move windows between screens
-hs.hotkey.bind(hyper, 'Left', move_window_one_screen_west)
-hs.hotkey.bind(hyper, 'Right', move_window_one_screen_east)
+hs.hotkey.bind(hyper, 'Left', function() hs.window.focusedWindow():moveOneScreenWest() end)
+hs.hotkey.bind(hyper, 'Right', function() hs.window.focusedWindow():moveOneScreenEast() end)
 
 -- Hotkeys to resize windows absolutely
 hs.hotkey.bind(hyper, 'a', function() hs.window.focusedWindow():moveToUnit(hs.layout.left30) end)
@@ -302,21 +259,34 @@ hs.hotkey.bind(hyper, 'f5', function() brightness = officeLED:zoneBrightness(0, 
 hs.hotkey.bind(hyper, 'f6', function() brightness = officeLED:zoneBrightness(0, hs.milight.maxBrightness) end)
 
 -- Misc hotkeys
-hs.hotkey.bind(hyper, 'y', toggle_console)
+hs.hotkey.bind(hyper, 'y', hs.toggleConsole)
 hs.hotkey.bind(hyper, 'n', function() os.execute("open ~") end)
-hs.hotkey.bind(hyper, 'c', toggle_display_sleep)
+hs.hotkey.bind(hyper, 'c', caffeineClicked)
 hs.hotkey.bind(hyper, 'Escape', toggle_audio_output)
 
 -- Create and start our callbacks
 configFileWatcher = hs.pathwatcher.new(os.getenv("HOME") .. "/.hammerspoon/", reloadConfig)
 configFileWatcher:start()
+
 appWatcher = hs.application.watcher.new(applicationWatcher)
 appWatcher:start()
+
 screenWatcher = hs.screen.watcher.new(screensChangedCallback)
 screenWatcher:start()
+
 wifiWatcher = hs.wifi.watcher.new(ssidChangedCallback)
 wifiWatcher:start()
 
 -- Finally, show a notification that we finished loading the config successfully
 hs.notify.show("Hammerspoon", "", "Config loaded", "")
+
+-- This is some developer debugging stuff. It will cause Hammerspoon to crash if any Lua is being executed on the wrong thread. You probably don't want this in your config :)
+local function crashifnotmain(reason)
+--  print("crashifnotmain called with reason", reason) -- may want to remove this, very verbose otherwise
+  if not hs.crash.isMainThread() then
+    print("not in main thread, crashing")
+    hs.crash.crash()
+  end
+end
+debug.sethook(crashifnotmain, 'c')
 ```
