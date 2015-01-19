@@ -9,3 +9,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [af's configuration](https://github.com/af/dotfiles/tree/master/hammerspoon)
 * [BrianGilbert's configuration](https://github.com/BrianGilbert/.hammerspoon/blob/master/init.lua) -- well documented, mainly window management things.
 * [andrewhampton's configuration](https://github.com/andrewhampton/dotfiles/tree/master/hammerspoon/.hammerspoon)
+* [[Krillere's init.lua (Window resizing)]]
