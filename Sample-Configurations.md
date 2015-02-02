@@ -1,7 +1,7 @@
 Please feel free to add a link here to your Hammerspoon configuration (i.e. init.lua) if you want to share it with the world.
 
 * [[ztomer's init.lua]]
-* [[cmsj's init.lua]]
+* [cmsj's init.lua](https://github.com/cmsj/hammerspoon-config/blob/master/init.lua)
 * [asmagill's configuration](https://github.com/asmagill/hammerspoon-config) -- undocumented and may invoke in-progress or not currently working code, but if you can use anything in it, enjoy!
 * [marksantcroos's configuration](https://github.com/marksantcroos/hammerspoon-config) -- near real-time view of my $HOME/.hammerspoon!
 * [auser's configuration](https://gist.github.com/auser/d4924fbe08e6ea2ac68b)
