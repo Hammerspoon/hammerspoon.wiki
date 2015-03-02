@@ -76,8 +76,8 @@ hs.hotkey.bind(mash, '.', hs.hints.windowHints)
 
 --------
 -- Pomodoro module
-pom_work_period_sec  = 0.1*60 --25 * 60
-pom_rest_period_sec  = 0.1*60 -- 5 * 60
+pom_work_period_sec  = 25 * 60
+pom_rest_period_sec  = 5 * 60
 pom_work_count       = 0
 pom_curr_active_type = "work" -- {"work", "rest"}
 pom_is_active        = false
