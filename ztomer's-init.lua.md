@@ -99,7 +99,7 @@ local function pom_disable()
 
   if (pom_disable_count > 1) then
     pom_disable_count = 0
-    pom_timer_left    = pom_work_period_sec
+    pom_time_left     = pom_work_period_sec
     pom_update_display()
   end
   pom_disable_count = pom_disable_count + 1
