@@ -1,6 +1,5 @@
 ```lua
 -- Hammerspoon configuration, heavily influenced by sdegutis default configuration
--- Now with Pomodoro timer
 
 -- init grid
 hs.grid.MARGINX = 0
@@ -76,30 +75,31 @@ hs.hotkey.bind(mash, '.', hs.hints.windowHints)
 
 --------
 -- Pomodoro module
-pom_work_period_sec  = 25 * 60
-pom_rest_period_sec  = 5 * 60
-pom_work_count       = 0
-pom_curr_active_type = "work" -- {"work", "rest"}
-pom_is_active        = false
-pom_time_left        = pom_work_period_sec
-pom_disable_count    = 0
+local pom_work_period_sec  = 25 * 60
+local pom_rest_period_sec  = 5 * 60
+local pom_work_count       = 0
+local pom_curr_active_type = "work" -- {"work", "rest"}
+local pom_is_active        = false
+local pom_time_left        = pom_work_period_sec
+local pom_disable_count    = 0
 
 -- update display
 local function pom_update_display()
-  time_min = math.floor( (pom_time_left / 60))
-  time_sec = pom_time_left - (time_min * 60)
-  pom_menu:setTitle("[" .. pom_curr_active_type .. "|" .. time_min .. ":" ..time_sec ..  "| #".. pom_work_count .. "]")
+  local time_min = math.floor( (pom_time_left / 60))
+  local time_sec = pom_time_left - (time_min * 60)
+  local str = string.format ("[%s|%02d:%02d|#%02d]", pom_curr_active_type, time_min, time_sec, pom_work_count)
+  pom_menu:setTitle(str)
 end
 
 -- stop the clock
 local function pom_disable()
   -- disabling pomodoro twice will reset the countdown
-  pom_was_active = pom_is_active
+  local pom_was_active = pom_is_active
   pom_is_active = false
 
   if (pom_disable_count > 1) then
     pom_disable_count = 0
-    pom_time_left     = pom_work_period_sec
+    pom_time_left    = pom_work_period_sec
     pom_update_display()
   end
   pom_disable_count = pom_disable_count + 1
