@@ -105,6 +105,10 @@ local function pom_disable()
     pom_time_left     = pom_work_period_sec
     pom_update_display()
   elseif (pom_disable_count >= 2) then
+    if pom_menu == nil then 
+      pom_disable_count = 2
+      return
+    end
     pom_menu:delete()
     pom_menu = nil
     pom_timer:stop()
