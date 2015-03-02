@@ -12,8 +12,8 @@ hs.window.animationDuration = 0
 
 
 -- hotkey mash
-local mash 		= {"ctrl", "alt"}
-local mash_app 	= {"cmd", "alt", "ctrl"}
+local mash 	 = {"ctrl", "alt"}
+local mash_app 	 = {"cmd", "alt", "ctrl"}
 local mash_shift = {"ctrl", "alt", "shift"}
 
 --------------------------------------------------------------------------------
@@ -97,15 +97,22 @@ local function pom_disable()
   local pom_was_active = pom_is_active
   pom_is_active = false
 
-  if (pom_disable_count > 1) then
-    pom_disable_count = 0
-    pom_time_left    = pom_work_period_sec
+  if (pom_disable_count == 0) then
+     if (pom_was_active) then
+      pom_timer:stop()
+    end
+  elseif (pom_disable_count == 1) then
+    pom_time_left     = pom_work_period_sec
     pom_update_display()
-  end
-  pom_disable_count = pom_disable_count + 1
-  if (pom_was_active) then
+  elseif (pom_disable_count >= 2) then
+    pom_menu:delete()
+    pom_menu = nil
     pom_timer:stop()
+    pom_timer = nil
   end
+
+  pom_disable_count = pom_disable_count + 1
+ 
 end
 
 -- update pomodoro timer
@@ -144,9 +151,11 @@ local function pom_create_menu(pom_origin)
 end
 
 local function pom_enable()
+  pom_disable_count = 0;
   if (pom_is_active) then
     return
   elseif pom_timer == nil then
+    pom_create_menu()
     pom_timer = hs.timer.new(1, pom_update_menu)
   end
 
@@ -156,8 +165,8 @@ end
 
 
 -- init pomodoro
-pom_create_menu()
-pom_update_menu()
+-- pom_create_menu()
+-- pom_update_menu()
 
 hs.hotkey.bind(mash, '9', function() pom_enable() end)
 hs.hotkey.bind(mash, '0', function() pom_disable() end)
