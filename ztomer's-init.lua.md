@@ -1,5 +1,6 @@
 ```lua
--- Heavily based on Steven Degutis Hydra configuration
+-- Hammerspoon configuration, heavily influenced by sdegutis default configuration
+-- Now with Pomodoro timer
 
 -- init grid
 hs.grid.MARGINX = 0
@@ -10,11 +11,15 @@ hs.grid.GRIDHEIGHT = 3
 -- disable animation
 hs.window.animationDuration = 0
 
--- hotkey mash
-local mash_app = {"cmd", "alt", "ctrl"}
-local mash = {"ctrl", "alt"}
-local mashshift = {"ctrl", "alt", "shift"}
 
+-- hotkey mash
+local mash 		= {"ctrl", "alt"}
+local mash_app 	= {"cmd", "alt", "ctrl"}
+local mash_shift = {"ctrl", "alt", "shift"}
+
+--------------------------------------------------------------------------------
+
+-- application help
 local function open_help()
   help_str = "d - Dictionary, 1 - Terminal, 2 - Pathfinder, " ..
             "3 - Chrome, 4 - Dash, 5 - Trello, 6 - Quiver"        
@@ -22,47 +27,19 @@ local function open_help()
    help_str, 2)
 end
 
-local function open_dictionary()
-  --hydra.alert("Lexicon, at your service.", 0.75)
-  hs.application.launchOrFocus("Dictionary")
-end
-
-local function open_terminal()
-	hs.application.launchOrFocus("iterm")
-end
-
-local function open_pathfinder()
-	hs.application.launchOrFocus("Path Finder")
-end
-
-local function open_chrome()
-	hs.application.launchOrFocus("Google Chrome")
-end
-
-local function open_trello()
-	hs.application.launchOrFocus("Trello X")
-end
-
-local function open_quiver()
-  hs.application.launchOrFocus("Quiver")
-end
 -- Launch applications
-hs.hotkey.bind(mash_app, 'D', open_dictionary)
-hs.hotkey.bind(mash_app, '1', open_terminal)
-hs.hotkey.bind(mash_app, '2', open_pathfinder)
-hs.hotkey.bind(mash_app, '3', open_chrome)
+hs.hotkey.bind(mash_app, 'D', function () hs.application.launchOrFocus("Dictionary") end)
+hs.hotkey.bind(mash_app, '1', function () hs.application.launchOrFocus("iterm") end)
+hs.hotkey.bind(mash_app, '2', function () hs.application.launchOrFocus("Path Finder") end)
+hs.hotkey.bind(mash_app, '3', function () hs.application.launchOrFocus("Google Chrome") end)
 -- mash_app '4' reserved for dash global key
-hs.hotkey.bind(mash_app, '5', open_trello)
-hs.hotkey.bind(mash_app, '6', open_quiver)
+hs.hotkey.bind(mash_app, '5', function () hs.application.launchOrFocus("Trello X") end)
+hs.hotkey.bind(mash_app, '6', function () hs.application.launchOrFocus("Quiver") end)
 hs.hotkey.bind(mash_app, '/', open_help)
 
---hs.hotkey.bind(mash, '0',hs.hints.windowHints)
-
 -- global operations
-hs.hotkey.bind(mash, ';', 
-  function() hs.grid.snap(hs.window.focusedWindow()) end)
-hs.hotkey.bind(mash, "'", 
-  function() hs.fnutil.map(hs.window.visibleWindows(), hs.grid.snap) end)
+hs.hotkey.bind(mash, ';', function() hs.grid.snap(hs.window.focusedWindow()) end)
+hs.hotkey.bind(mash, "'", function() hs.fnutil.map(hs.window.visibleWindows(), hs.grid.snap) end)
 
 -- adjust grid size
 hs.hotkey.bind(mash, '=', function() hs.grid.adjustWidth( 1) end)
@@ -71,14 +48,10 @@ hs.hotkey.bind(mash, ']', function() hs.grid.adjustHeight( 1) end)
 hs.hotkey.bind(mash, '[', function() hs.grid.adjustHeight(-1) end)
 
 -- change focus
-hs.hotkey.bind(mashshift, 'H',
- function() hs.window.focusedWindow():focusWindowWest() end)
-hs.hotkey.bind(mashshift, 'L',
- function() hs.window.focusedWindow():focusWindowEast() end)
-hs.hotkey.bind(mashshift, 'K', 
-  function() hs.window.focusedWindow():focusWindowNorth() end)
-hs.hotkey.bind(mashshift, 'J', 
-  function() hs.window.focusedWindow():focusWindowSouth() end)
+hs.hotkey.bind(mash_shift, 'H', function() hs.window.focusedWindow():focusWindowWest() end)
+hs.hotkey.bind(mash_shift, 'L', function() hs.window.focusedWindow():focusWindowEast() end)
+hs.hotkey.bind(mash_shift, 'K', function() hs.window.focusedWindow():focusWindowNorth() end)
+hs.hotkey.bind(mash_shift, 'J', function() hs.window.focusedWindow():focusWindowSouth() end)
 
 hs.hotkey.bind(mash, 'M', hs.grid.maximizeWindow)
 
@@ -100,3 +73,91 @@ hs.hotkey.bind(mash, 'O', hs.grid.resizeWindowWider)
 
 -- Window Hints
 hs.hotkey.bind(mash, '.', hs.hints.windowHints)
+
+--------
+-- Pomodoro module
+pom_work_period_sec  = 0.1*60 --25 * 60
+pom_rest_period_sec  = 0.1*60 -- 5 * 60
+pom_work_count       = 0
+pom_curr_active_type = "work" -- {"work", "rest"}
+pom_is_active        = false
+pom_time_left        = pom_work_period_sec
+pom_disable_count    = 0
+
+-- update display
+local function pom_update_display()
+  time_min = math.floor( (pom_time_left / 60))
+  time_sec = pom_time_left - (time_min * 60)
+  pom_menu:setTitle("[" .. pom_curr_active_type .. "|" .. time_min .. ":" ..time_sec ..  "| #".. pom_work_count .. "]")
+end
+
+-- stop the clock
+local function pom_disable()
+  -- disabling pomodoro twice will reset the countdown
+  pom_was_active = pom_is_active
+  pom_is_active = false
+
+  if (pom_disable_count > 1) then
+    pom_disable_count = 0
+    pom_timer_left    = pom_work_period_sec
+    pom_update_display()
+  end
+  pom_disable_count = pom_disable_count + 1
+  if (pom_was_active) then
+    pom_timer:stop()
+  end
+end
+
+-- update pomodoro timer
+local function pom_update_time()
+  if pom_is_active == false then
+    return
+  else
+    pom_time_left = pom_time_left - 1
+
+    if (pom_time_left <= 0 ) then
+      pom_disable()
+      if pom_curr_active_type == "work" then 
+        hs.alert.show("Work Complete!", 2)
+        pom_work_count        =  pom_work_count + 1 
+        pom_curr_active_type  = "rest"
+        pom_time_left         = pom_rest_period_sec
+      else 
+          hs.alert.show("Done resting",2)
+          pom_curr_active_type  = "work"
+          pom_time_left         = pom_work_period_sec   
+      end
+    end
+  end
+end
+
+-- update menu display
+local function pom_update_menu()
+  pom_update_time()
+  pom_update_display()
+end
+
+local function pom_create_menu(pom_origin)
+  if pom_menu == nil then
+    pom_menu = hs.menubar.new()
+  end
+end
+
+local function pom_enable()
+  if (pom_is_active) then
+    return
+  elseif pom_timer == nil then
+    pom_timer = hs.timer.new(1, pom_update_menu)
+  end
+
+  pom_is_active = true
+  pom_timer:start()
+end
+
+
+-- init pomodoro
+pom_create_menu()
+pom_update_menu()
+
+hs.hotkey.bind(mash, '9', function() pom_enable() end)
+hs.hotkey.bind(mash, '0', function() pom_disable() end)
