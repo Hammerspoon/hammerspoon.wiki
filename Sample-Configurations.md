@@ -10,5 +10,6 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [BrianGilbert's configuration](https://github.com/BrianGilbert/.hammerspoon/blob/master/init.lua) -- well documented, mainly window management things.
 * [andrewhampton's configuration](https://github.com/andrewhampton/dotfiles/tree/master/hammerspoon/.hammerspoon)
 * [[Krillere's init.lua (Window resizing)]]
+* [Safari Tab switch (CMD #), like Chrome](https://github.com/Hammerspoon/hammerspoon/wiki/Safari-Tab-switch-(CMD-%23),-like-Chrome)
 * [gwww's init.lua](https://github.com/gwww/dotfiles/tree/master/_hammerspoon) -- Has modal keys
 * [TwoLeaves' configuration](https://gist.github.com/TwoLeaves/a9d226ac98be5109a226) -- Supports changing Spaces.
