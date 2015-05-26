@@ -15,3 +15,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [TwoLeaves' configuration](https://gist.github.com/TwoLeaves/a9d226ac98be5109a226) -- Supports changing Spaces.
 * [Songchenwen's configuration](https://github.com/songchenwen/dotfiles/tree/master/hammerspoon) -- Supports Undo.
 * [exark's configuration](https://github.com/exark/dotfiles/tree/master/.hammerspoon) - Basic window management and shortcuts. Readable and hopefully well-documented.
+* [oskarols's configuration](https://github.com/oskarols/dotfiles/tree/master/hammerspoon) - Extended app launcher that cycles between app windows and saves mouse positions.
