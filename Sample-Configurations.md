@@ -6,7 +6,7 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [asmagill's configuration](https://github.com/asmagill/hammerspoon-config) -- undocumented and may invoke in-progress or not currently working code, but if you can use anything in it, enjoy!
 * [marksantcroos's configuration](https://github.com/marksantcroos/hammerspoon-config) -- near real-time view of my $HOME/.hammerspoon!
 * [auser's configuration](https://gist.github.com/auser/d4924fbe08e6ea2ac68b)
-* [mgee's configuration](https://github.com/mgee/dotfiles/tree/master/hammerspoon) -- Uses profiles which are bound to screen configurations as well as a custom grid and hotkey modal module.
+* [mgee's configuration](https://github.com/mgee/dotfiles/tree/master/hammerspoon) -- Uses profiles which are bound to screen configurations as well as a custom hotkey modal module.
 * [af's configuration](https://github.com/af/dotfiles/tree/master/hammerspoon)
 * [BrianGilbert's configuration](https://github.com/BrianGilbert/.hammerspoon/blob/master/init.lua) -- well documented, mainly window management things.
 * [andrewhampton's configuration](https://github.com/andrewhampton/dotfiles/tree/master/hammerspoon/.hammerspoon)
