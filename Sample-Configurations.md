@@ -19,3 +19,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [exark's configuration](https://github.com/exark/dotfiles/tree/master/.hammerspoon) - Basic window management and shortcuts. Readable and hopefully well-documented.
 * [oskarols's configuration](https://github.com/oskarols/dotfiles/tree/master/hammerspoon) - Extended app launcher that cycles between app windows and saves mouse positions. Fullscreen-hotkey that toggles between fullscreen and previous state. Create a grid-on the fly and resize/move windows using your keyboard.
 * [STRML's configuration](https://github.com/STRML/init/blob/master/hammerspoon/init.lua) - Basic window movement using `hjkl` keys, window resizing with -=[], saved layouts, Slack tab switching override (ctrl-tab is back!), saved layout for 4k screen.
+* [jwkvam's configuration](https://github.com/jwkvam/hammerspoon-config/blob/master/init.lua) - Draws a red border around the active window.
