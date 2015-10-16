@@ -21,3 +21,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [STRML's configuration](https://github.com/STRML/init/blob/master/hammerspoon/init.lua) - Basic window movement using `hjkl` keys, window resizing with -=[], saved layouts, Slack tab switching override (ctrl-tab is back!), saved layout for 4k screen.
 * [jwkvam's configuration](https://github.com/jwkvam/hammerspoon-config/blob/master/init.lua) - Draws a red border around the active window.
 * [pstadler's configuration](https://github.com/pstadler/dotfiles/blob/master/hammerspoon/init.lua) - Fast switching spaces, resize and move windows into halves and corners, focus windows, reconnect to current wifi network, hotkey triggered caffeinate menu.
+* [zzamboni's configuration](https://github.com/zzamboni/hammerspoon-config) - Near-live contents of my `~/.hammerspoon` directory. Includes window management, audio control, clipboard management, and various other things as I add them.
