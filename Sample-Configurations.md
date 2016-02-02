@@ -5,6 +5,7 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [ztomer's Configuration](https://github.com/ztomer/.hammerspoon) -- Keyboard based move/ resize + Pomodoro timer.
 * [cmsj's init.lua](https://github.com/cmsj/hammerspoon-config/blob/master/init.lua)
 * [asmagill's configuration](https://github.com/asmagill/hammerspoon-config) -- undocumented and may invoke in-progress or not currently working code, but if you can use anything in it, enjoy!
+* [heptal's configuration](https://github.com/heptal/dotfiles/tree/master/roles/hammerspoon/files) -- [location-based redshift](https://github.com/heptal/dotfiles/blob/master/roles/hammerspoon/files/redshift.lua), [imgur uploader](https://github.com/heptal/dotfiles/blob/master/roles/hammerspoon/files/imgur.lua), [window movement/resizing with undo](https://github.com/heptal/dotfiles/blob/master/roles/hammerspoon/files/window.lua)
 * [marksantcroos's configuration](https://github.com/marksantcroos/hammerspoon-config) -- near real-time view of my $HOME/.hammerspoon!
 * [auser's configuration](https://gist.github.com/auser/d4924fbe08e6ea2ac68b)
 * [mgee's configuration](https://github.com/mgee/hammerspoon-config/tree/master) -- Uses profiles which are bound to screen configurations as well as a custom hotkey modal module.
