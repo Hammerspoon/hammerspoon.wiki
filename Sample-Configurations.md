@@ -27,3 +27,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [Oh-my-Hammerspoon!](https://github.com/zzamboni/oh-my-hammerspoon) - early work on a generic framework for Hammerspoon configuration that provides a useful out-of-the-box configuration and allows loading and configuration of "plugins". Draws a lot of code and ideas from some of the other configurations in this page.
 * [tdlm's pastebin.lua](https://gist.github.com/tdlm/5eba0299f2924a8aaf46) - CTRL+ALT+CMD+P for pasting text to pastebin API and getting a URL copied to your clipboard on success. Requires API keys.
 * [tdlm's url_shortener.lua](https://gist.github.com/tdlm/c5b0eb2ba4ef859be312) - CTRL+ALT+CMD+S for pasting URL bit.ly API and getting a URL copied to your clipboard on success. Requires API key.
+* [Teun's configs](https://github.com/teunvink/hammerspoon) - Google Authenticator tokens at a keystroke, making use of OSX Keychain
