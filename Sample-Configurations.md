@@ -11,7 +11,7 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [mgee's configuration](https://github.com/mgee/hammerspoon-config/tree/master) -- Uses profiles which are bound to screen configurations as well as a custom hotkey modal module.
 * [af's configuration](https://github.com/af/dotfiles/tree/master/hammerspoon)
 * [BrianGilbert's configuration](https://github.com/BrianGilbert/.hammerspoon/blob/master/init.lua) -- well documented, mainly window management things.
-* [andrewhampton's configuration](https://github.com/andrewhampton/dotfiles/tree/master/hammerspoon/.hammerspoon) -- Window management and weather menubar item
+* [andrewhampton's configuration](https://github.com/andrewhampton/dotfiles/tree/master/hammerspoon/) -- Window management and weather/gmail menubar items
 * [[Krillere's init.lua (Window resizing)]]
 * [Safari Tab switch (CMD #), like Chrome](https://github.com/Hammerspoon/hammerspoon/wiki/Safari-Tab-switch-(CMD-%23),-like-Chrome)
 * [gwww's init.lua](https://github.com/gwww/dotfiles/tree/master/_hammerspoon) -- Has modal keys
