@@ -28,4 +28,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [tdlm's pastebin.lua](https://gist.github.com/tdlm/5eba0299f2924a8aaf46) - CTRL+ALT+CMD+P for pasting text to pastebin API and getting a URL copied to your clipboard on success. Requires API keys.
 * [tdlm's url_shortener.lua](https://gist.github.com/tdlm/c5b0eb2ba4ef859be312) - CTRL+ALT+CMD+S for pasting URL bit.ly API and getting a URL copied to your clipboard on success. Requires API key.
 * [tdlm's github_pull_requests.lua](https://gist.github.com/tdlm/60297192cbfea99bd132) - Lists Github Pull Requests in menu bar with a simple number indication. Requires API key and filling out the GITHUB_API_USER, GITHUB_API_TOKEN and GITHUB_REPOS fields.
-* [Teun's configs](https://github.com/teunvink/hammerspoon) - Google Authenticator tokens at a keystroke, making use of OSX Keychain
+* [Teun's configs](https://github.com/teunvink/hammerspoon) - Google Authenticator tokens at a keystroke, making use of OSX Keychain, Dutch TV guide in a menu
