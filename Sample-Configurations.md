@@ -31,3 +31,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [Teun's configs](https://github.com/teunvink/hammerspoon) - Google Authenticator tokens at a keystroke, making use of OSX Keychain, Dutch TV guide in a menu
 * [Dharma Poudel's  configs](https://github.com/dharmapoudel/hammerspoon-config) - Cheatsheet copycat, battery configurations, window management and many more random stuffs. 
 * [j-martin's config](https://github.com/j-martin/dotfiles/tree/master/.hammerspoon) - Combination of hyper-key mapping for applications and window management.
+* [scottcs's config](https://github.com/scottcs/dot_hammerspoon) - timers, cheatsheet, notational velocity, scratchpad, weather, and more.
