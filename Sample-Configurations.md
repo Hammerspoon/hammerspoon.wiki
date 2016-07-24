@@ -1,6 +1,5 @@
 Please feel free to add a link here to your Hammerspoon configuration (i.e. init.lua) if you want to share it with the world.
 
-* [danielbmarques' init.lua](https://github.com/danielbmarques/dotfiles/tree/master/home/.hammerspoon) -- Awesome window management.
 * [rtoshiro's init.lua](https://github.com/rtoshiro/hammerspoon-init) -- Well documented. Some useful shortcuts to resize and position windows. Custom layouts for each application.
 * [victorso's Jumpcut replacement](https://github.com/victorso/.hammerspoon/blob/master/tools/clipboard.lua) -- Clipboard manager with direct paste option. 
 * [ztomer's Configuration](https://github.com/ztomer/.hammerspoon) -- Keyboard based move/ resize + Pomodoro timer.
@@ -34,3 +33,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [j-martin's config](https://github.com/j-martin/dotfiles/tree/master/.hammerspoon) - Combination of hyper-key mapping for applications and window management.
 * [scottcs's config](https://github.com/scottcs/dot_hammerspoon) - timers, cheatsheet, notational velocity, scratchpad, weather, and more.
 * [spacehammer](https://github.com/agzam/spacehammer) - simple config inspired by Spacemacs
+* [danielbmarques' init.lua](https://github.com/danielbmarques/dotfiles/tree/master/home/.hammerspoon) -- Awesome window management.
