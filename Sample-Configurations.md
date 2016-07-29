@@ -34,3 +34,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [scottcs's config](https://github.com/scottcs/dot_hammerspoon) - timers, cheatsheet, notational velocity, scratchpad, weather, and more.
 * [spacehammer](https://github.com/agzam/spacehammer) - simple config inspired by Spacemacs
 * [danielbmarques' init.lua](https://github.com/danielbmarques/dotfiles/tree/master/home/.hammerspoon) -- Awesome window management.
+* [S1ngS1ng's init.lua](https://github.com/S1ngS1ng/HammerSpoon) - Window management includes Set to Another Screen, Snap to 4 directions, and Free-Style Resize.
