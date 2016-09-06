@@ -35,3 +35,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [spacehammer](https://github.com/agzam/spacehammer) - simple config inspired by Spacemacs
 * [danielbmarques' init.lua](https://github.com/danielbmarques/dotfiles/tree/master/home/.hammerspoon) -- Awesome window management.
 * [S1ngS1ng's init.lua](https://github.com/S1ngS1ng/HammerSpoon) - Window management includes Set to Another Screen, Snap to 4 directions, and Free-Style Resize.
+* [weather menu bar app](https://github.com/skamsie/hs-weather) - Shows current temperature and conditions in the menu bar (based on Yahoo Weather API)
