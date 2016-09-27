@@ -1,5 +1,6 @@
 Please feel free to add a link here to your Hammerspoon configuration (i.e. init.lua) if you want to share it with the world.
 
+* [latenitefilms's init.lua](https://latenitefilms.com/blog/final-cut-pro-hacks/) -- Well documented and constantly evolving. Offers very specific functionality to Final Cut Pro users.
 * [rtoshiro's init.lua](https://github.com/rtoshiro/hammerspoon-init) -- Well documented. Some useful shortcuts to resize and position windows. Custom layouts for each application.
 * [victorso's Jumpcut replacement](https://github.com/victorso/.hammerspoon/blob/master/tools/clipboard.lua) -- Clipboard manager with direct paste option. 
 * [ztomer's Configuration](https://github.com/ztomer/.hammerspoon) -- Keyboard based move/ resize + Pomodoro timer.
