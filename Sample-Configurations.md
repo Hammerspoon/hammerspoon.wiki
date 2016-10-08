@@ -34,6 +34,6 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [j-martin's config](https://github.com/j-martin/dotfiles/tree/master/.hammerspoon) - Combination of hyper-key mapping for applications and window management.
 * [scottcs's config](https://github.com/scottcs/dot_hammerspoon) - timers, cheatsheet, notational velocity, scratchpad, weather, and more.
 * [spacehammer](https://github.com/agzam/spacehammer) - simple config inspired by Spacemacs
-* [danielbmarques' init.lua](https://github.com/danielbmarques/dotfiles/tree/master/home/.hammerspoon) -- Awesome window management.
+* [danielbmarques' configuration](https://github.com/danielbmarques/dotfiles/tree/master/home/.hammerspoon) -- [Awesome window management](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/winman.lua), [clipboard management](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/clipboard.lua), [monitor temperature management](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/nightshift.lua), [Vim style modal key bindings](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/vim.lua) and [Readline style key bindings](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/readline.lua).
 * [S1ngS1ng's init.lua](https://github.com/S1ngS1ng/HammerSpoon) - Window management includes Set to Another Screen, Snap to 4 directions, and Free-Style Resize.
 * [weather menu bar app](https://github.com/skamsie/hs-weather) - Shows current temperature and conditions in the menu bar (based on Yahoo Weather API)
