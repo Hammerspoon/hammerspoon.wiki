@@ -1,5 +1,6 @@
 Please feel free to add a link here to your Hammerspoon configuration (i.e. init.lua) if you want to share it with the world.
 
+* [Awesome-hammerspoon, as advertised.](https://github.com/ashfinal/awesome-hammerspoon) —- Highly modal-based, vim-styled key bindings, provides functionality like desktop widgets, window management, application launcher, timer indicator, cheatsheets... etc.
 * [miro's configuration](https://github.com/miromannino/hammerspoon-config) -- To move windows in halves and in corners using only arrows.
 * [latenitefilms's init.lua](https://latenitefilms.com/blog/final-cut-pro-hacks/) -- Well documented and constantly evolving. Offers very specific functionality to Final Cut Pro users.
 * [rtoshiro's init.lua](https://github.com/rtoshiro/hammerspoon-init) -- Well documented. Some useful shortcuts to resize and position windows. Custom layouts for each application.
