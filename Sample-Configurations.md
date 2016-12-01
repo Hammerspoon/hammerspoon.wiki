@@ -37,7 +37,9 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [scottcs's config](https://github.com/scottcs/dot_hammerspoon) - timers, cheatsheet, notational velocity, scratchpad, weather, and more.
 * [spacehammer](https://github.com/agzam/spacehammer) - simple config inspired by Spacemacs
 * [danielbmarques' configuration](https://github.com/danielbmarques/dotfiles/tree/master/home/.hammerspoon) -- [Awesome window management](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/winman.lua), [clipboard management](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/clipboard.lua), [monitor temperature management](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/nightshift.lua), [Vim style modal key bindings](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/vim.lua) and [Readline style key bindings](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/readline.lua).
-* [S1ngS1ng's init.lua](https://github.com/S1ngS1ng/HammerSpoon) - Window management includes Set to Another Screen, Snap to 4 directions, and Free-Style Resize.
+* [S1ngS1ng's init.lua](https://github.com/S1ngS1ng/HammerSpoon)
+  * Window management includes Set to Another Screen, Snap to 4 directions, and Free-Style Resize
+  * **NEW** Global music control shortcut (I am using VOX for now). See [vox-control.lua](https://github.com/S1ngS1ng/HammerSpoon/blob/master/vox-control.lua)
 * [weather menu bar app](https://github.com/skamsie/hs-weather) - Shows current temperature and conditions in the menu bar (based on Yahoo Weather API)
 * [Launcher Mode (inspired by Karabiner)](https://github.com/JakeSc/dotfiles/tree/master/hammerspoon) - Use `right-cmd + X` to launch Xcode, `right-cmd + C`=Chrome, `right-cmd + T`=Terminal, etc.
 * [control+hjkl to arrow keys](https://github.com/kkamdooong/hammerspoon-control-hjkl-to-arrow/blob/master/init.lua) - simple configutation. just key remapping `control + hjkl' to 'arrow keys'
