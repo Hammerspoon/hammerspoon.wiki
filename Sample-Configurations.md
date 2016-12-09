@@ -3,7 +3,7 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [digitalbase init.lua](https://github.com/digitalbase/hammerspoon) -- Config for 34inch display. Focus/Launch apps with shortkeys, auto layout/tile for coding and comms, shortcuts to resize apps
 * [Awesome-hammerspoon, as advertised.](https://github.com/ashfinal/awesome-hammerspoon) —- Highly modal-based, vim-styled key bindings, provides functionality like desktop widgets, window management, application launcher, timer indicator, cheatsheets... etc.
 * [miro's configuration](https://github.com/miromannino/hammerspoon-config) -- To move windows in halves and in corners using only arrows.
-* [FCPX Hacks](https://github.com/fcpxhacks/fcpxhacks/) -- Adds lots of additional shortcuts and features to Apple's Final Cut Pro. Well documented, and makes use of almost every Hammerspoon extension - from hs.chooser to GUI Scripting.
+* [FCPX Hacks](https://github.com/fcpxhacks/fcpxhacks/) -- Adds lots of additional shortcuts and features to Apple's Final Cut Pro. Well documented, and makes use of almost every Hammerspoon extension (i.e AppleScript, GUI Scripting, `hs.chooser`, Pasteboard History, etc).
 * [rtoshiro's init.lua](https://github.com/rtoshiro/hammerspoon-init) -- Well documented. Some useful shortcuts to resize and position windows. Custom layouts for each application.
 * [victorso's Jumpcut replacement](https://github.com/victorso/.hammerspoon/blob/master/tools/clipboard.lua) -- Clipboard manager with direct paste option. 
 * [ztomer's Configuration](https://github.com/ztomer/.hammerspoon) -- Keyboard based move/ resize + Pomodoro timer.
