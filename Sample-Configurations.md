@@ -44,3 +44,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [weather menu bar app](https://github.com/skamsie/hs-weather) - Shows current temperature and conditions in the menu bar (based on Yahoo Weather API)
 * [Launcher Mode (inspired by Karabiner)](https://github.com/JakeSc/dotfiles/tree/master/hammerspoon) - Use `right-cmd + X` to launch Xcode, `right-cmd + C`=Chrome, `right-cmd + T`=Terminal, etc.
 * [control+hjkl to arrow keys](https://github.com/kkamdooong/hammerspoon-control-hjkl-to-arrow/blob/master/init.lua) - simple configutation. just key remapping `control + hjkl' to 'arrow keys'
+* [raulchen's configuration](https://github.com/raulchen/dotfiles/tree/master/hammerspoon): Tmux style prefix key bindings, window management, double CMD-Q to quit app, Vim style arrow keys, and more.
