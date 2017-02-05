@@ -8,7 +8,7 @@ Please add links (in alphabetical order) to extensions that, for whatever reason
   Provides a simple method to create drop-down menus in the menubar based upon file matching criteria.  Working examples are included.
 * [hs._asm.undocumented](https://github.com/asmagill/hammerspoon_asm.undocumented)<br>
   Modules which require the use of Private API's, so future compatibility is not guaranteed.  Modules include access to cgsdebug, coredock, bluetooth, and very limited spaces support.
-* [hs.plist](https://github.com/fcpxhacks/fcpxhacks/tree/develop/src/hs/plist)<br>
-  Work-in-progress. Reads and Writes to plain-text & binary plist files.
-* [hs.finalcutpro](https://github.com/fcpxhacks/fcpxhacks/tree/develop/src/hs/finalcutpro)<br>
-  Work-in-progress. Controls for Apple's Final Cut Pro.
+* [cp.plist](https://github.com/CommandPost/CommandPost/tree/develop/src/cp/plist)<br>
+  Reads and Writes to plain-text & binary plist files.
+* [cp.finalcutpro](https://github.com/CommandPost/CommandPost/tree/develop/src/cp/finalcutpro)<br>
+  Controls for Apple's Final Cut Pro.
