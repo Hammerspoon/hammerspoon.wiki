@@ -48,4 +48,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [control+hjkl to arrow keys](https://github.com/kkamdooong/hammerspoon-control-hjkl-to-arrow/blob/master/init.lua) - simple configutation. just key remapping `control + hjkl' to 'arrow keys'
 * [raulchen's configuration](https://github.com/raulchen/dotfiles/tree/master/hammerspoon): Tmux style prefix key bindings, window management, mouse key, double CMD-Q to quit app, Vim style arrow keys, and more.
 * [emanresusername's .hammerspoon](https://github.com/emanresusername/.hammerspoon)
-* [dulm's .hammerspoon](https://gist.github.com/dulm/ee5ec47cfd2a71ded0e3841ee04e6ea3) - A framework for diffrent app with diffrent key binding. In this file is emacs basic key binding. 
+* [dulm's config](https://gist.github.com/dulm/ee5ec47cfd2a71ded0e3841ee04e6ea3) - A framework for diffrent app with diffrent key binding. In this file is emacs basic key binding. 
