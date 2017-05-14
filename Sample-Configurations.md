@@ -1,5 +1,6 @@
 Please feel free to add a link here to your Hammerspoon configuration (i.e. init.lua) if you want to share it with the world.
 
+* [new-filet-o-fish](https://github.com/baronTommy/new-filet-o-fish)Mac Improvemen
 * [digitalbase init.lua](https://github.com/digitalbase/hammerspoon) -- Config for 34inch display. Focus/Launch apps with shortkeys, auto layout/tile for coding and comms, shortcuts to resize apps
 * [Awesome-hammerspoon, as advertised.](https://github.com/ashfinal/awesome-hammerspoon) —- Highly modal-based, vim-styled key bindings, provides functionality like desktop widgets, window management, application launcher, timer indicator, dictionary translation, cheatsheets... etc.
 * [miro's window management](https://github.com/miromannino/miro-windows-management) -- To move windows in halves and corners using only arrows (no use of strange letters), magic and very intuitive!
@@ -49,4 +50,3 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [raulchen's configuration](https://github.com/raulchen/dotfiles/tree/master/hammerspoon): Tmux style prefix key bindings, window management, mouse key, double CMD-Q to quit app, Vim style arrow keys, and more.
 * [emanresusername's .hammerspoon](https://github.com/emanresusername/.hammerspoon)
 * [dulm's config](https://gist.github.com/dulm/ee5ec47cfd2a71ded0e3841ee04e6ea3) - A framework for diffrent app with diffrent key binding. In this file is emacs basic key binding. 
-* [new-filet-o-fish](https://github.com/baronTommy/new-filet-o-fish)Mac Improvemen
