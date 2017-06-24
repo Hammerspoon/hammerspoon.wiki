@@ -54,3 +54,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [foundation_remapping](https://github.com/hetima/hammerspoon-foundation_remapping) - implementation of [TN2450: Remapping Keys in Sierra](https://developer.apple.com/library/content/technotes/tn2450/_index.html)
 * [knu's modules](https://github.com/knu/hs-knu) - key chord implementation (`SimultaneousKeyPress` in Karabiner), application/window based keymap, pseudo hotkeys with extended modifiers support, emoji chooser, etc.
 * [anoxape's .hammerspoon](https://github.com/anoxape/.hammerspoon) - cheatsheet, dock_press, ensure, layout_cache, etc.
+* [ControlEscape.spoon](https://github.com/jasonrudolph/ControlEscape.spoon) - Supercharge your <kbd>control</kbd> key. Tap it for <kbd>escape</kbd>. Hold it for <kbd>control</kbd>. (_Optional_:  Remap caps lock to enjoy a physical key for control *and* escape right on the home row.)
