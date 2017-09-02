@@ -38,7 +38,6 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [j-martin's config](https://github.com/j-martin/dotfiles/tree/master/.hammerspoon) - Combination of hyper-key mapping for applications and window management.
 * [scottcs's config](https://github.com/scottcs/dot_hammerspoon) - timers, cheatsheet, notational velocity, scratchpad, weather, and more.
 * [spacehammer](https://github.com/agzam/spacehammer) - simple config inspired by Spacemacs
-* [dbmrq's configuration](https://github.com/dbmrq/dotfiles/tree/master/home/.hammerspoon) -- [Awesome window management](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/winman.lua), [CommandQ/SlowQuitApps replacement](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/slowq.lua), [clipboard management](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/clipboard.lua), [Vim style modal key bindings](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/vim.lua) and [Readline style key bindings](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/readline.lua).
 * [S1ngS1ng's init.lua](https://github.com/S1ngS1ng/HammerSpoon)
   * Window management includes Set to Another Screen, Snap to 4 directions, and Free-Style Resize
     * **NEW** Add Windows-like reletive window cycle. Works the same as `winKey + left/right`
@@ -56,3 +55,9 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [anoxape's .hammerspoon](https://github.com/anoxape/.hammerspoon) - cheatsheet, dock_press, ensure, layout_cache, etc.
 * [ControlEscape.spoon](https://github.com/jasonrudolph/ControlEscape.spoon) - Supercharge your <kbd>control</kbd> key. Tap it for <kbd>escape</kbd>. Hold it for <kbd>control</kbd>. (_Optional_:  Remap caps lock to enjoy a physical key for control *and* escape right on the home row.)
 * [tarpdalton's config](https://github.com/tarpdalton/dotfiles/blob/tarp/.hammerspoon/init.lua) - remap extra mouse buttons to switch desktop spaces
+* [dbmrq's configuration](https://github.com/dbmrq/dotfiles/tree/master/home/.hammerspoon)
+    - [Awesome window management](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/winman.lua)
+    - [CommandQ/SlowQuitApps replacement](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/slowq.lua)
+    - [Clipboard management](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/clipboard.lua)
+    - [Vim style modal key bindings](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/vim.lua) 
+    - [Readline style key bindings](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/readline.lua)
