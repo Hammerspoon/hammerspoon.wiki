@@ -61,4 +61,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
     - [Clipboard management](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/clipboard.lua)
     - [Vim style modal key bindings](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/vim.lua) 
     - [Readline style key bindings](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/readline.lua)
-* [Hammerspoon config + wallpapers chooser](https://github.com/raph06/.hammerspoon)
+* [Hammerspoon config](https://github.com/raph06/.hammerspoon) - Some key bindings, hopefully useful selection of modules/spoons/menubar_apps + IOTD from various sources 
