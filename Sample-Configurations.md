@@ -60,6 +60,7 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
     - [Awesome window management](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/winman.lua)
     - [Pomodoro timer](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/cherry.lua)
     - [CommandQ/SlowQuitApps replacement](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/slowq.lua) 
+    - [Clipboard management](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/collage.lua)
     - [Readline style key bindings](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/readline.lua)
-    - [Clipboard management](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/clipboard.lua)
+    - [Caffeinate](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/mocha.lua)
     - [Vim style modal key bindings](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/vim.lua)
