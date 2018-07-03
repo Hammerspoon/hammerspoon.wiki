@@ -1,5 +1,6 @@
 Please feel free to add a link here to your Hammerspoon configuration (i.e. init.lua) if you want to share it with the world.
 
+* [VimMode.spoon](https://github.com/dbalatero/VimMode.spoon) -- Adds Vim movements and operations to any OS X input box. Trying to get a mostly complete set of motions and operators implemented. Supports `jk` to enter normal mode, as well as per-app disabling.
 * [new-filet-o-fish](https://github.com/baronTommy/new-filet-o-fish) -- Mac Improvemen
 * [digitalbase init.lua](https://github.com/digitalbase/hammerspoon) -- Config for 34inch display. Focus/Launch apps with shortkeys, auto layout/tile for coding and comms, shortcuts to resize apps
 * [Awesome-hammerspoon, as advertised.](https://github.com/ashfinal/awesome-hammerspoon) —- Highly modal-based, vim-styled key bindings, provides functionality like desktop widgets, window management, application launcher, timer indicator, dictionary translation, cheatsheets... etc.
