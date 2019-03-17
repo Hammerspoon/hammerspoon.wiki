@@ -66,3 +66,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
     - [Readline style key bindings](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/readline.lua)
     - [Caffeinate](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/mocha.lua)
     - [Vim style modal key bindings](https://github.com/dbmrq/dotfiles/blob/master/home/.hammerspoon/vim.lua)
+* [MenuHammer](https://github.com/FryJay/MenuHammer) - A menuing system based on the Spacemacs command system.  Menus are customizable with a simple table and a variety of actions (including executing lua functions) can be performed by menu items.
