@@ -1,6 +1,6 @@
 Please feel free to add a link here to your Hammerspoon configuration (i.e. init.lua) if you want to share it with the world.
 
-* [Ki.spoon](https://github.com/andweeb/ki) - Work in macOS like you work in vim: enter `normal` mode with <kbd>⌘⎋</kbd>
+* [Ki.spoon](https://github.com/andweeb/ki) - Work in macOS like you work in vim (reddit post [here](https://www.reddit.com/r/vim/comments/ahcq8r/ki_work_in_macos_like_you_work_in_vim/))
   * Binds modal hotkeys to enter and exit a number of different modes to automate macOS
   * Ships with default shortcuts for almost every action for all stock macOS apps
   * Provides an API for configuring any default shortcut and adding your own custom modes, applications, and actions
