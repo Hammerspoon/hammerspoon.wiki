@@ -1,5 +1,10 @@
 Please feel free to add a link here to your Hammerspoon configuration (i.e. init.lua) if you want to share it with the world.
 
+* [Ki.spoon](https://github.com/andweeb/ki) - Work in macOS like you work in vim: enter `normal` mode with <kbd>⌘⎋</kbd>
+  * Binds modal hotkeys to enter and exit a number of different modes to automate macOS
+  * Ships with default shortcuts for almost every automatable action for all stock macOS apps
+  * Provides an API for configuring any default shortcut and adding your own custom modes, applications, and actions
+* [andweeb's configuration](https://github.com/andweeb/.hammerspoon) - Personal usage and configuration of Ki.spoon and custom SizeUp-like window management
 * [Lunette](https://github.com/scottwhudson/Lunette/) -- Zero-config Spectacle keybindings for Hammerspoon
 * [VimMode.spoon](https://github.com/dbalatero/VimMode.spoon) -- Adds Vim movements and operations to any OS X input box. Trying to get a mostly complete set of motions and operators implemented. Supports `jk` to enter normal mode, as well as per-app disabling.
 * [new-filet-o-fish](https://github.com/baronTommy/new-filet-o-fish) -- Mac Improvemen
