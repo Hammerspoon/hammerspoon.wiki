@@ -2,7 +2,7 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 
 * [Ki.spoon](https://github.com/andweeb/ki) - Work in macOS like you work in vim: enter `normal` mode with <kbd>⌘⎋</kbd>
   * Binds modal hotkeys to enter and exit a number of different modes to automate macOS
-  * Ships with default shortcuts for almost every automatable action for all stock macOS apps
+  * Ships with default shortcuts for almost every action for all stock macOS apps
   * Provides an API for configuring any default shortcut and adding your own custom modes, applications, and actions
 * [andweeb's configuration](https://github.com/andweeb/.hammerspoon) - Personal usage and configuration of Ki.spoon and custom SizeUp-like window management
 * [Lunette](https://github.com/scottwhudson/Lunette/) -- Zero-config Spectacle keybindings for Hammerspoon
