@@ -147,13 +147,13 @@ myFunction = function(...)
     -- initial setup for the task
     --    e.g. validate arguments, setup initial variables, etc.
 
-    local hk
-
     local longTask
     longTask = coroutine.wrap(function(...)
         -- if you refer to local variable defined within the setup section, they
         -- will become up-values to the coroutine; or if it makes more sense,
         -- pass them in as arguments
+
+        local hk
 
         local exitCondition = false
         -- long running task, often, but not always within a loop, e.g.
@@ -164,13 +164,14 @@ myFunction = function(...)
             -- make sure we don't recreate the hotkey each time it repeaats
             if not hk then
                 -- resume each time the user taps or holds the spacebar
-                local hk = hs.hotkey.bind({}, "space", function()
+                hk = hs.hotkey.bind({}, "space", function()
                     -- no arguments even if we initially supplied them
                     -- as we're just resuming
                     longTask()
                 end, function()
                     hk:disable()
                     hk = nil
+                    longTask()
                 end, function()
                     longTask()
                 end)
@@ -267,9 +268,8 @@ myFunction = function(cbInterim, cbAtEnd, ...)
         -- that would incur additional overhead
         local internalWatchers = {
             hs.watchable.watch("myFunctionWatchables.quit", function(w, p, k, o, n)
-                    dataChanged == true
-                end
-            ),
+                dataChanged = true
+            end),
         }
 
     local longTask
