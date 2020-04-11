@@ -4,8 +4,8 @@
 * Third party [[Integrations]]
 * [[Tutorials]]
 
-# Module Examples
-* hs.canvas [[hs.canvas.examples]]
+## Modules
+* [[hs.canvas.examples]]
 
-# Developer
+## Developer
 * [[Coroutines]]
