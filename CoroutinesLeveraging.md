@@ -53,8 +53,8 @@ myFunction = function(...)
         -- will become up-values to the coroutine; or if it makes more sense,
         -- pass them in as arguments
 
-    local exitCondition = false
-    -- long running task, often, but not always within a loop, e.g.
+        local exitCondition = false
+        -- long running task, often, but not always within a loop, e.g.
         while not exitCondition do
             -- do one iteration of the long running task, changing exitCondition to
             -- true when we have finished
@@ -87,7 +87,7 @@ When iterating and performing whatever data manipulation you require, you don't 
         -- to replace the lone coroutine.applicationYield line in the above example
         count = count + 1
         if count % 10 == 0 then -- only yield every 10 iterations
-          count = 0
+            count = 0
             coroutine.application()
         end
 ~~~
@@ -110,19 +110,19 @@ myFunction = function(...)
         -- will become up-values to the coroutine; or if it makes more sense,
         -- pass them in as arguments
 
-    -- predeclare these so they are upvalues to the get request callback
-    local status, body, hdrs = nil, nil, nil
+        -- predeclare these so they are upvalues to the get request callback
+        local status, body, hdrs = nil, nil, nil
         local getDone = false
         hs.http.asyncGet("http://site.com", {}, function(s,b,h)
-          status, body, hdrs = s, b, h
+            status, body, hdrs = s, b, h
             getDone = true
         end)
         while not getDone do
-          coroutine.applicationYield(2.0) -- no reason to jump back here immediatly
+            coroutine.applicationYield(2.0) -- no reason to jump back here immediatly
         end
 
-    local exitCondition = false
-    -- long running task, often, but not always within a loop, e.g.
+        local exitCondition = false
+        -- long running task, often, but not always within a loop, e.g.
         while not exitCondition do
             -- do one iteration of the long running task, changing exitCondition to
             -- true when we have finished
@@ -153,19 +153,19 @@ myFunction = function(...)
         -- will become up-values to the coroutine; or if it makes more sense,
         -- pass them in as arguments
 
-    local exitCondition = false
-    -- long running task, often, but not always within a loop, e.g.
+        local exitCondition = false
+        -- long running task, often, but not always within a loop, e.g.
         while not exitCondition do
             -- do one iteration of the long running task, changing exitCondition to
             -- true when we have finished
 
-      -- resume each time the user taps or holds the spacebar
-      local hk = hs.hotkey.bind({}, "space", function()
-        -- no arguments even if we initially supplied them
+            -- resume each time the user taps or holds the spacebar
+            local hk = hs.hotkey.bind({}, "space", function()
+                -- no arguments even if we initially supplied them
                 -- as we're just resuming
-        longTask()
+                longTask()
             end, function()
-              hk:disable()
+                hk:disable()
                 hk = nil
             end, function()
                 longTask()
@@ -212,8 +212,8 @@ myFunction = function(cbInterim, cbAtEnd, ...)
         -- will become up-values to the coroutine; or if it makes more sense,
         -- pass them in as arguments
 
-    local exitCondition = false
-    -- long running task, often, but not always within a loop, e.g.
+        local exitCondition = false
+        -- long running task, often, but not always within a loop, e.g.
         while not exitCondition do
             -- do one iteration of the long running task, changing exitCondition to
             -- true when we have finished
@@ -221,7 +221,7 @@ myFunction = function(cbInterim, cbAtEnd, ...)
             coroutine.applicationYield() -- then yield
         end
 
-    cbAtEnd(...) -- pass whatever we need to at completion of the task
+        cbAtEnd(...) -- pass whatever we need to at completion of the task
 
         -- clean up for the task
         --    possibly including using the results of long running task
@@ -245,11 +245,11 @@ myFunction = function(cbInterim, cbAtEnd, ...)
     -- if we pass in true, then we can accept data from the outside
     local myFunctionWatchables = hs.watchable.new("myFunctionWatchables" [, true])
 
-  -- only required if we set `true` when creating myFunctionWatchables:
-      -- we set this so outside code can verify we exist and not throw an error
+    -- only required if we set `true` when creating myFunctionWatchables:
+        -- we set this so outside code can verify we exist and not throw an error
         -- for trying to change a non-existent (and athus ssumed unidirectional)
         -- watchable
-    myFunctionWatchables.running = true
+        myFunctionWatchables.running = true
 
         -- used within long task to see if something has changed
         local dataChanged = false
@@ -273,13 +273,13 @@ myFunction = function(cbInterim, cbAtEnd, ...)
         -- will become up-values to the coroutine; or if it makes more sense,
         -- pass them in as arguments
 
-    local exitCondition = false
-    -- long running task, often, but not always within a loop, e.g.
+        local exitCondition = false
+        -- long running task, often, but not always within a loop, e.g.
         while not exitCondition do
             -- do one iteration of the long running task, changing exitCondition to
             -- true when we have finished
 
-      -- only required if we set `true` when creating myFunctionWatchables:
+            -- only required if we set `true` when creating myFunctionWatchables:
                 if dataChanged then -- something changed
                     if myFunctionWatchables.quit == true then -- exit early
                         exitCondition = true
@@ -307,7 +307,7 @@ myFunction = function(cbInterim, cbAtEnd, ...)
             end
             internalWatchers = nil
 
-  end)
+    end)
     longTask(...) -- this is where we pass arguments into the coroutine
 end
 ~~~
@@ -322,7 +322,7 @@ local emptyFn = function() end
 -- error for trying to change a non-existent (and thus assumed unidirectional)
 -- watchable
 if hs.watchable.watch("myFunctionWatchables.running", emptyFn):value() then
-  hs.watchable.watch("myFunctionWatchables.quit", emptyFn):change(true)
+    hs.watchable.watch("myFunctionWatchables.quit", emptyFn):change(true)
 end
 ~~~
 
@@ -331,17 +331,17 @@ And to receive the updates to `myFunctionWatchables.interimData` and `myFunction
 ~~~lua
 local outsideWatchers -- predeclare so we can use it inside ourselves
 outsideWatchers = {
-  hs.watchable.watch("myFunctionWatchables.interimData", function(w, p, k, o, n)
-      -- see docs for `hs.watchable` for full details, but `n` will contain the new
+    hs.watchable.watch("myFunctionWatchables.interimData", function(w, p, k, o, n)
+        -- see docs for `hs.watchable` for full details, but `n` will contain the new
         -- value, so do whatever you need to with it
     end),
-  hs.watchable.watch("myFunctionWatchables.finalData", function(w, p, k, o, n)
-      -- see docs for `hs.watchable` for full details, but `n` will contain the new
+    hs.watchable.watch("myFunctionWatchables.finalData", function(w, p, k, o, n)
+        -- see docs for `hs.watchable` for full details, but `n` will contain the new
         -- value, so do whatever you need to with it
 
         -- clean up so we don't leave things around that are no longer active
         for i,v in ipairs(outsideWatchers) do
-          v:release() -- it's done, so release our watchers
+            v:release() -- it's done, so release our watchers
         end
         outsideWatchers = nil
     end),
