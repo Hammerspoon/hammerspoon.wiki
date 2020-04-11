@@ -78,7 +78,7 @@ An important line to note here is `coroutine.applicationYield()`. This function 
 1. sets up a timer to restart the coroutine function, by default in `hs.math.minFloat` seconds
 2. yields the coroutine with `coroutine.yield`
 
-`hs.math.minFloat` is the smallest floating point number recognized by both Lua and `hs.timer` and represents the smallest timeslice we can assign to a timer. This ensures that our coroutine is restarted as quickly as possible, but still allows Hamemrspoon to respond to other events and perform the necessary application housekeeping that keeps it responsive. You can provide a floating point argument to `coroutine.applicationYield(delay)` if you know that your code doesn't need to be returned to immediately (for example if you're waiting on a response to an `hs.http.asyncGet` -- see further exmaple below) and want to give Hammerspoon more time to handle other events.
+`hs.math.minFloat` is the smallest floating point number recognized by both Lua and `hs.timer` and represents the smallest timeslice we can assign to a timer. This ensures that our coroutine is restarted as quickly as possible, but still allows Hammerspoon to respond to other events and perform the necessary application housekeeping that keeps it responsive. You can provide a floating point argument to `coroutine.applicationYield(delay)` if you know that your code doesn't need to be returned to immediately (for example if you're waiting on a response to an `hs.http.asyncGet` -- see further exmaple below) and want to give Hammerspoon more time to handle other events.
 
 When iterating and performing whatever data manipulation you require, you don't have to invoke `coroutine.applicationYield` with every iteration; you could just as easily create a counter (or whatever other logic you want to use) and do something like:
 
@@ -202,7 +202,7 @@ However, we do have some other options, though they may give us a little less pr
 
 * At the simplest end of the spectrum, we can use global variables and check at various points within the coroutine to see if what we need/want has been set or changed; or set a global variable and assume that another code block on a timer or triggered by another event will detect that it has been set or changed when its next triggered; however, many experienced programmers like to avoid using global variables to keep things cleaner and avoid possible name collisions (I'm one of those pesky types, so I won't give an example here).
 
-* Using callback functions within the coroutine should be a familiar pattern to Hamemrspoon users. Callback functions can be used to send data out of the coroutine as well as accept new/updated data as values, which could be used to change or update state within the coroutine, but only when the callbacks are actually invoked. If the callback only *sometimes* needs to pass data in, you'll need to add logic to determine whether there is new data or not.
+* Using callback functions within the coroutine should be a familiar pattern to Hammerspoon users. Callback functions can be used to send data out of the coroutine as well as accept new/updated data as values, which could be used to change or update state within the coroutine, but only when the callbacks are actually invoked. If the callback only *sometimes* needs to pass data in, you'll need to add logic to determine whether there is new data or not.
 
 ~~~lua
 myFunction = function(cbInterim, cbAtEnd, ...)
@@ -223,6 +223,13 @@ myFunction = function(cbInterim, cbAtEnd, ...)
             -- true when we have finished
 
             -- pass whatever we need to the interim callback and receive the results
+            --
+            -- this doesn't have to occur with each iteration -- we could use a
+            -- counter and only trigger it every `n` times, or use other logic to
+            -- detemrine if/when we want to notify an outside code block. Note that
+            -- this callback is also how we determine if there is new data to be
+            -- brought in, so factor that into your logic for determining if/when to
+            -- invoke the interim callback
             local results = table.pack(cbInterim(...))
             if results.n > 0 then
                 -- something was returned, decide if we need to update anything
@@ -297,7 +304,10 @@ myFunction = function(cbInterim, cbAtEnd, ...)
                     dataChanged = false
                 end
 
-            myFunctionWatchables.interimData = someValue -- to pass out to outside watchers
+            -- this will trigger notification to subscribed watchers... we don't
+            -- necessarily have to do it with each iteration, only when something we
+            -- want to pass out changes or is initially set
+            myFunctionWatchables.interimData = someValue
 
             coroutine.applicationYield() -- then yield
         end
@@ -325,7 +335,7 @@ end
 With this example, outside code can trigger an early termination with:
 
 ~~~lua
--- unfortunately these requires an empty function... may have to update `hs.watchable`
+-- unfortunately these require an empty function... may have to update `hs.watchable`
 local emptyFn = function() end
 
 -- we check to see if `running` has been set so that the change won't trigger an
