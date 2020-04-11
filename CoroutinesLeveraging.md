@@ -67,7 +67,7 @@ myFunction = function(...)
         longTask = nil -- by referencing longTask within the coroutine function
                        -- it becomes an up-value so it won't be collected
     end)
-    longTask(...) -- this is where we pass arguments into the coroutine
+    longTask(...) -- this is where we pass initial arguments into the coroutine
 end
 ~~~
 
@@ -135,7 +135,7 @@ myFunction = function(...)
         longTask = nil -- by referencing longTask within the coroutine function
                        -- it becomes an up-value so it won't be collected
     end)
-    longTask(...) -- this is where we pass arguments into the coroutine
+    longTask(...) -- this is where we pass initial arguments into the coroutine
 end
 ~~~
 
@@ -186,7 +186,7 @@ myFunction = function(...)
         longTask = nil -- by referencing longTask within the coroutine function
                        -- it becomes an up-value so it won't be collected
     end)
-    longTask(...) -- this is where we pass arguments into the coroutine
+    longTask(...) -- this is where we pass initial arguments into the coroutine
 end
 ~~~
 
@@ -235,7 +235,7 @@ myFunction = function(cbInterim, cbAtEnd, ...)
         longTask = nil -- by referencing longTask within the coroutine function
                        -- it becomes an up-value so it won't be collected
     end)
-    longTask(...) -- this is where we pass arguments into the coroutine
+    longTask(...) -- this is where we pass initial arguments into the coroutine
 end
 ~~~
 
@@ -253,7 +253,7 @@ myFunction = function(cbInterim, cbAtEnd, ...)
 
     -- only required if we set `true` when creating myFunctionWatchables:
         -- we set this so outside code can verify we exist and not throw an error
-        -- for trying to change a non-existent (and athus ssumed unidirectional)
+        -- for trying to change a non-existent (and thus assumed unidirectional)
         -- watchable
         myFunctionWatchables.running = true
 
@@ -313,7 +313,7 @@ myFunction = function(cbInterim, cbAtEnd, ...)
             internalWatchers = nil
 
     end)
-    longTask(...) -- this is where we pass arguments into the coroutine
+    longTask(...) -- this is where we pass initial arguments into the coroutine
 end
 ~~~
 
