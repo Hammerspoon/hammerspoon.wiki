@@ -7,7 +7,7 @@ Now that coroutines are formally being supported within Hammerspoon, this docume
 
 This is by no means the only way to utilize Coroutines within Hammerspoon, or within Lua itself. It is however a fairly simple one that will hopefully provide tangable results with a minimum of change to your existing code.
 
-#### A Little Background
+### A Little Background
 Lua, the scripting language Hammerspoon uses for user defined functionality, is not a multithreaded language. At its simplest, this means that the Lua engine or interpreter (used interchangably here for simplicity) can only do one thing at a time in a sequential manner. When a long running task is being performed, nothing else can occur until the task is completed.
 
 One method that Lua offers to mitigate this is known as *Coroutines*. Again, simplifying a bit, coroutines are a way to pause a long running task to allow the Lua engine to perform another, usually shorter, task so that both tasks can progress in a close to simultaneous manner.
@@ -18,7 +18,7 @@ What follows is a methodology for breaking up a long running task into a format 
 
 It should be noted that this approach will work best when much of the processing time for the long running task is spent within the Lua engine processing Lua commands; if your slowdown is occuring within a single invocation of a function or method written in Objective-C provided by one of the Hammerspoon modules, then it will be necessary to figure out a way to fix or speed up that code instead, or break it up into smaller chunks which can be iterated through to invoke the Objective-C code multple times by the Lua engine which can then leverage the approach outlined here.
 
-#### The Approach
+### The Approach
 
 For this discussion, consider this fairly generic function outline:
 
@@ -88,13 +88,13 @@ When iterating and performing whatever data manipulation you require, you don't 
         count = count + 1
         if count % 10 == 0 then -- only yield every 10 iterations
             count = 0
-            coroutine.application()
+            coroutine.applicationYield()
         end
 ~~~
 
 If your long running code is not in a loop but is actually just a *lot* of lua commands, you can intersperse `coroutine.applicationYield` at various points where it makes sense and the code will resume immediately after where the last `coroutine.applicationYield` was invoked.
 
-#### Variants
+### Variants
 
 * As mentioned above, we can adjust the time `coroutine.applicationYield` will delay before resuming the coroutine. This may be useful when we know we're waiting on something that will take a while and don't want to waste cycles immediatly yielding again while waiting for the results. An obvious example is `hs.http.asyncGet`. An example of how we might handle this follows:
 
@@ -147,6 +147,8 @@ myFunction = function(...)
     -- initial setup for the task
     --    e.g. validate arguments, setup initial variables, etc.
 
+    local hk
+
     local longTask
     longTask = coroutine.wrap(function(...)
         -- if you refer to local variable defined within the setup section, they
@@ -159,17 +161,20 @@ myFunction = function(...)
             -- do one iteration of the long running task, changing exitCondition to
             -- true when we have finished
 
-            -- resume each time the user taps or holds the spacebar
-            local hk = hs.hotkey.bind({}, "space", function()
-                -- no arguments even if we initially supplied them
-                -- as we're just resuming
-                longTask()
-            end, function()
-                hk:disable()
-                hk = nil
-            end, function()
-                longTask()
-            end)
+            -- make sure we don't recreate the hotkey each time it repeaats
+            if not hk then
+                -- resume each time the user taps or holds the spacebar
+                local hk = hs.hotkey.bind({}, "space", function()
+                    -- no arguments even if we initially supplied them
+                    -- as we're just resuming
+                    longTask()
+                end, function()
+                    hk:disable()
+                    hk = nil
+                end, function()
+                    longTask()
+                end)
+            end
             coroutine.yield() -- instead of coroutine.applicationYield
 
         end
@@ -186,9 +191,9 @@ end
 
 * (*It should be noted that you actually *can* pass new arguments into and out of an active coroutine, but such activity is beyond the scope of this document. If this is necessary for your setup, then consult the [Lua Documentation](https://www.lua.org/manual/5.3/) or a Lua reference book -- I've often used the third and fourth edition of [Programming in Lua](https://www.lua.org/pil/) to good effect. Note that if you refer to the online version of this manual, it only covers Lua 5.1 -- there may be some minor differences, though for coroutines, thus far I've only observed that `coroutine.isyieldable` is an addition to 5.3.*)
 
-#### Sharing Coroutine Results
+### Sharing Coroutine Results
 
-For our purposes, the usage of coroutines as outlined in this document focuses on them being self contained and not passing data in or out while they are executing the long task. As noted in the [Variants](#variants) section, it *is* possible to pass arguments in and out of a coroutine, but this usage is beyond the scope of this document.
+For our purposes, the usage of coroutines as outlined in this document focuses on them being self contained and not passing data in or out while they are executing the long task. As noted in the [Variants](#variants) section, it *is* possible to pass arguments in and out of a coroutine using the built in `coroutine` library, but this usage is beyond the scope of this document.
 
 The reason for this is because I wanted to show a simple way to make Hammerspoon more responsive and by scheduling the resuming of the coroutine with a timer created by a generic helper function, we don't know *exactly* when the coroutine will be resumed and thus don't know what to pass in or expect out from the coroutine. Passing arguments into and out of a coroutine requires additional thought and planning because you have to make sure that the `coroutine.resume` or function generated by `coroutine.wrap`is invoked only within another code block that *knows* what to expect out or pass in.
 
@@ -348,7 +353,7 @@ outsideWatchers = {
 }
 ~~~
 
-#### Final Thoughts
+### Final Thoughts
 
 This introduction by no means covers all of the possibilities, but should hopefully allow you to get started moving your long running lua code into more responsive and friendly coroutines with minimal changes.
 
