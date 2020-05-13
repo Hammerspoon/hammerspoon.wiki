@@ -255,7 +255,7 @@ end
 * Using `hs.watchable` we trigger the codeblocks we need when passing data out of the coroutine automatically when values within the published table are changed and more than one codeblock can subscribe for notifications (unlike the callback approach which limits us to just one receiver -- or requires the receiver itself to be written in such a way as to notify other code blocks). The timing within a specific code flow for incoming data is a little less precise, but can still be detected almost immediately with the use of a boolean flag when the long running code is within a loop:
 
 ~~~lua
-myFunction = function(cbInterim, cbAtEnd, ...)
+myFunction = function(...)
 
     -- initial setup for the task
     --    e.g. validate arguments, setup initial variables, etc.
@@ -335,14 +335,11 @@ end
 With this example, outside code can trigger an early termination with:
 
 ~~~lua
--- unfortunately these require an empty function... may have to update `hs.watchable`
-local emptyFn = function() end
-
 -- we check to see if `running` has been set so that the change won't trigger an
 -- error for trying to change a non-existent (and thus assumed unidirectional)
 -- watchable
-if hs.watchable.watch("myFunctionWatchables.running", emptyFn):value() then
-    hs.watchable.watch("myFunctionWatchables.quit", emptyFn):change(true)
+if hs.watchable.watch("myFunctionWatchables.running"):value() then
+    hs.watchable.watch("myFunctionWatchables.quit"):change(true)
 end
 ~~~
 
