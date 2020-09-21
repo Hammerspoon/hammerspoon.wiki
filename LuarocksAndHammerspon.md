@@ -84,7 +84,7 @@ Configuration:
 
    Configuration files:
       System  : /usr/local/etc/luarocks/config-5.4.lua (not found)
-      User    : /Users/amagill/.luarocks/config-5.4.lua (not found)
+      User    : /Users/<username>/.luarocks/config-5.4.lua (not found)
 ~~~
 
 If either `System` or `User` show `(ok)` then you can skip to [Rebuilding Rocks](#rebuilding). Otherwise we forge ahead:
