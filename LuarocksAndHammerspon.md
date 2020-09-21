@@ -128,7 +128,7 @@ Now you need to reinstall the rocks you have previously used... To see a list of
 For each rock you wish to reinstall for Lua 5.4, issue the following in the Terminal:
 
 ~~~sh
-$ luarocks --lua-version 5.4 install <rockname>`.
+$ luarocks --lua-version 5.4 install <rockname>
 ~~~
 
 Rinse and repeat for each rock you need to install and then do a full restart of Hammerspoon (after making the necessary changes to paths or using the example given in [Addressing Paths](#path)). You can do this by entering `hs.relaunch()` in the Hammerspoon console, or simply quitting it and relaunching it in your usual manner.
