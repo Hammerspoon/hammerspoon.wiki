@@ -3,6 +3,7 @@
 * [[Third-Party-Extensions]]
 * Third party [[Integrations]]
 * [[Tutorials]]
+* [[LuaRocks and Hammerspoon|LuarocksAndHammerspon]]
 
 ## Modules
 * [[hs.canvas.examples]]
