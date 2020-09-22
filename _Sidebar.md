@@ -4,7 +4,7 @@
 * [[Sample Configurations|Sample-Configurations]]
 * [[Third Party Extensions|Third-Party-Extensions]]
 * [[Third Party Integrations|Integrations]]
-* [[LuaRocks & Hammerspoon|LuarocksAndHammerspon]]
+* [[LuaRocks & Hammerspoon|Luarocks-&-Hammerspoon]]
 
 ## What's New?
 * [[0.9.79]]
