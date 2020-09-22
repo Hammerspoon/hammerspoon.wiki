@@ -1,0 +1,4 @@
+##  0.9.79 - 0.9.80
+- Hammerspoon 0.9.79 included some major under-the-hood changes to `hs.application`, `hs.window` and `hs.uielement` to modernise the codebase. Unfortunately, this has introduced some regressions in `hs.window` and `hs.window.filter` that are currently being worked on in #2485 and #2488. Until a fix is released, the easiest option may be to revert back to Hammerspoon 0.9.78.
+
+- Hammerspoon 0.9.79 changed the way the Hammerspoon config directory is defined, resolving symlinks where it previously didn't. This can break some users setups where they are using symlinks for their Hammerspoon config. There is a workaround [here](https://github.com/Hammerspoon/hammerspoon/issues/2478#issuecomment-696199449). A fix is being worked on in #2490.
