@@ -1,4 +1,5 @@
 ## Table of Contents
+* [[Home]]
 * [[Tutorials|Tutorials]]
 * [[Sample Configurations|Sample-Configurations]]
 * [[Third Party Extensions|Third-Party-Extensions]]
