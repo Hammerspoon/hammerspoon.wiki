@@ -1,1 +1,1 @@
-<sub>[[Home]] | [[Tutorials]] | [[Sample Configurations|Sample-Configurations]] </sup>
+[[Home]] | [[Tutorials]] | [[Sample Configurations|Sample-Configurations]]
