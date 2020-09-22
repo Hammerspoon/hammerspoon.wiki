@@ -1,15 +1,15 @@
-# Main Pages
-* [[Sample-Configurations]]
-* [[Third-Party-Extensions]]
-* Third party [[Integrations]]
-* [[Tutorials]]
-* [[LuaRocks and Hammerspoon|LuarocksAndHammerspon]]
+## Table of Contents
+* [[Tutorials|Tutorials]]
+* [[Sample Configurations|Sample-Configurations]]
+* [[Third Party Extensions|Third-Party-Extensions]]
+* [[Third Party Integrations|Integrations]]
+* [[LuaRocks & Hammerspoon|LuarocksAndHammerspon]]
 
-# What's New?
+## What's New?
 * [[0.9.79]]
 
 ## Modules
-* [[hs.canvas.examples]]
+* [[hs.canvas Examples|hs.canvas.examples]]
 
 ## Developer
 * [[Coroutines]]
