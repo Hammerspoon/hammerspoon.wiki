@@ -1,5 +1,3 @@
-# Luarocks and Hammerspoon
-
 Using Luarocks with Hammerspoon isn't that difficult, but can pose some challenges, especially when the Lua version included with Hammerspoon changes faster than the default (or even available) version of Lua in [Homebrew](https://brew.sh) or [MacPorts](https://www.macports.org) does.
 
 The most commmon challenges I've observed fall into two categories, each of which will be addressed in the following sections:
