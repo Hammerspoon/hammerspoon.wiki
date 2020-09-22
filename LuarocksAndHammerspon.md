@@ -41,7 +41,7 @@ Because I use Homebrew for other things, what follows is based upon a standard i
 
 If your ports solution already provides Lua 5.4 and it is installed but not used by default, then you can skip to [Preparing LuaRocks](#preparing).
 
-For the rest of us, we have to build the current version of lua ourselves. If you're using Homebrew or MacPorts, and LuaRocks already, you probably have a compiler already installed, but if you don't, you'll need to install one. The easiest way is to install Xcode from the `App Store` application and then run it at least once so that it can install all of the necessary parts where they need to go. (You can quit it once the Abuot screen appears).
+For the rest of us, we have to build the current version of lua ourselves. If you're using Homebrew or MacPorts, and LuaRocks already, you probably have a compiler already installed, but if you don't, you'll need to install one. The easiest way is to install Xcode from the `App Store` application and then run it at least once so that it can install all of the necessary parts where they need to go. (You can quit it once the About screen appears).
 
 Once that's done, you'll need to download the latest [lua source code](https://www.lua.org/download.html). Make sure you download the latest version that matches the major version number of Lua that Hammerspoon is running (in the Hammerspoon console, type `_VERSION` and hit enter). Usually, this will be the latest version available.
 
