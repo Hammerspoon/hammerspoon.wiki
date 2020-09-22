@@ -1,5 +1,6 @@
 ## Table of Contents
 * [[Home]]
+* [[Known Issues|Known-Issues]]
 * [[Tutorials|Tutorials]]
 * [[Sample Configurations|Sample-Configurations]]
 * [[Third Party Extensions|Third-Party-Extensions]]
