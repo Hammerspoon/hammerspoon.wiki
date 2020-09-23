@@ -61,7 +61,7 @@ In `src/luaconf.h`, change the line that reads `#define LUA_ROOT    "/usr/local/
 Now, back to the Terminal:
 
 ~~~sh
-$ make macos
+$ make macosx
 $ make install
 ~~~
 
