@@ -73,3 +73,7 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [MenuHammer](https://github.com/FryJay/MenuHammer) - A menuing system based on the Spacemacs command system.  Menus are customizable with a simple table and a variety of actions (including executing lua functions) can be performed by menu items.
 * [danshan's configuration](https://github.com/danshan/hammerspoon-config) - Application launcher, Window resize, and window movement.
 * [jjaaccoobb's alacritty global shortcut](https://gist.github.com/jjaaccoobb/606f96a4d943929e5d36c8949c526d02) - Simple configuration enabling a system-wide shortcut to focus the terminal (alacritty is a particular good use case)
+* [roeybiran's config](https://github.com/roeybiran/.hammerspoon) - Includes, amongst others: a `~/Downloads` watcher, Wi-Fi watcher, and an extensible app watcher with lots of (optional) app-specific automations + UI scripts. Also:
+    - Documented, modular and completely Spoon-based.
+    - Easy on system resources, even with all Spoons loaded.
+    - Linted with `luacheck` and formatted with `LuaFormatter`.
