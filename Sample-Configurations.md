@@ -77,3 +77,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
     - Documented, modular and completely Spoon-based.
     - Easy on system resources, even with all Spoons loaded.
     - Linted with `luacheck` and formatted with `LuaFormatter`.
+* [gwww's config](https://github.com/gwww/dotfiles/tree/master/.config/hammerspoon) - simple but powerful. Ditched `karabiner` due to keyboard compatibility issues and have not looked back. The `hyper` module replaces `karabiner`. Also have a `smartLaunch` module that cycles through windows of an app or launches app if it is not running. Other than that similar to a number of other configs out there.
