@@ -78,3 +78,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
     - Easy on system resources, even with all Spoons loaded.
     - Linted with `luacheck` and formatted with `LuaFormatter`.
 * [gwww's config](https://github.com/gwww/dotfiles/tree/master/.config/hammerspoon) - simple but powerful. Ditched `karabiner` due to keyboard compatibility issues and have not looked back. The `hyper` module replaces `karabiner`. Also have a `smartLaunch` module that cycles through windows of an app or launches app if it is not running. Other than that similar to a number of other configs out there.
+* [KURANADO's config](https://github.com/KURANADO2/hammerspoon-kuranado) - Includes windows mangnet、application switch、emoji search、password paste、network speed、shotcut list check、remind from work、auto update、function menu etc.（包含窗口管理、应用切换、表情包搜索、密码粘贴、实时网速、快捷键列表查看、提醒下班、自动更新、功能菜单等功能）
