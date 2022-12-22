@@ -80,3 +80,9 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
 * [KURANADO's config](https://github.com/KURANADO2/hammerspoon-kuranado) - Includes windows mangnet、application switch、emoji search、password paste、network speed、shotcut list check、remind from work、auto update、function menu etc.（包含窗口管理、应用切换、表情包搜索、密码粘贴、实时网速、快捷键列表查看、提醒下班、自动更新、功能菜单等功能）
 * [Switch DNS By MenuBar on MacOS ](https://github.com/fuubo/hammerspoon-menubar-dns-change) - show dns config and switch dns config by clicking menubar icon（状态栏展示DNS配置，支持点击切换配置）
 * [amlestin's config](https://github.com/amlestin/utilities/blob/master/fix_airpod_balance/init.lua) - Balances my AirPods sound balance automatically using AudioDevice methods
+* [Space Manager](https://github.com/tuanpham-dev/spaceman) - Enhances MacOS mission control by providing more functionalities for using keyboard (without mouse) to work with spaces. They are:
+    - Workspace switcher wrap around.
+    - Add/Remove workspace.
+    - Move focused window to a space.
+    - Move mouse to a monitor.
+    - Space indicator in menubar or OSD.
