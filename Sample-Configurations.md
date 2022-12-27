@@ -86,3 +86,14 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
     - Move focused window to a space.
     - Move mouse to a monitor.
     - Space indicator in menubar or OSD.
+* [windvalley's config](https://github.com/windvalley/dot-hammerspoon)
+    - Application quick launch or hide.
+    - Application window manipulation, such as moving, resizing, changing position, etc.
+    - System management, such as lock screen, restart system, etc.
+    - Auto switch input method according to the application.
+    - Switch to the specified input method.
+    - Open the specified website directly.
+    - Toggle the keybindings cheatsheet.
+    - Keep the desktop wallpaper the same as the bing daily picture.
+    - Auto reload configuration when lua files changes.
+    - The code structure is clear and easy to customize into your own configuration.
