@@ -78,14 +78,14 @@ Note that the final element, the semitransparent rectangle over the entire objec
 The following code shows how the "origin" of the canvas can be changed under programatic control -- this example uses changes in the mouse pointers position and will move the contents of the canvas until you type `y = true` into the Hammerspoon console:
 
 ~~~lua
-local sp = hs.mouse.getAbsolutePosition()
+local sp = hs.mouse.absolutePosition()
 y = false ;
 hs.timer.doWhile(function() if y == true then
         a:transformation(nil)
     end
     return not y
 end, function()
-    local cp = hs.mouse.getAbsolutePosition()
+    local cp = hs.mouse.absolutePosition()
     a:transformation(c.matrix.translate(cp.x - sp.x, cp.y - sp.y))
 end, .01)
 ~~~
