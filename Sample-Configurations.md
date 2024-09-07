@@ -98,3 +98,4 @@ Please feel free to add a link here to your Hammerspoon configuration (i.e. init
     - Auto reload configuration when lua files changes.
     - The code structure is clear and easy to customize into your own configuration.
 * [DefaultKeyBinding.spoon](https://github.com/dplusic/hammerspoon-DefaultKeyBinding) - Create [DefaultKeyBinding.dict](https://web.archive.org/web/20161220060333/http://osxnotes.net/keybindings.html)
+* [Vifari.spoon](https://github.com/dzirtusss/vifari) - Vimium/Vimari for Safari. No any browser extension - only Hammerspoon Lua.
