@@ -1,5 +1,7 @@
 Please add links (in alphabetical order) to extensions that, for whatever reason, are not shipped with Hammerspoon.
 
+* [audiomonitor](https://github.com/Jarva/Hammerspoon-AudioMonitor)<br>
+  Swift module to allow monitoring which applications are actively using your Microphone.
 * [hs._asm](https://github.com/asmagill/hammerspoon_asm)<br>
   Experimental and in progress... various experiments, some of which end up a dead end, some of which may be of use or suggest something to someone, and a few which may one day end up in core.
 * [hs._asm.filelistmenu](https://github.com/asmagill/hammerspoon_filelistmenu)<br>
